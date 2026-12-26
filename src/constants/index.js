@@ -1,348 +1,302 @@
-import Image1 from '../assets/hero-image.jpg'
-import CALIVEX from '../assets/img/CALIVEX.webp'
-import NERVEX from '../assets/img/NERVEX.webp'
-import NERVEX25 from '../assets/img/NERVEX25.webp'
-import RABIVEXD from '../assets/img/RABIVEXD.webp'
-import VEXEZONE from '../assets/img/VEXEZONE.webp'
-import VEXOFIT from '../assets/img/VEXOFIT.webp'
-import VEXQ from '../assets/img/VEXQ.webp'
-import MEROVEX from '../assets/img/MEROVEX.webp'
-import RABIVEX from '../assets/img/RABIVEX.webp'
-import VEXEPENEM from '../assets/img/VEXEPENEM.webp'
-import VEXOTUS from '../assets/img/VEXOTUS.webp'
-import TAZOVEX from '../assets/img/TAZOVEX.webp'
-import BUTACEF from '../assets/img/BUTACEF.webp'
-import VEXCOF from '../assets/img/VEXCOF.webp'
-import VEXETEZ from '../assets/img/VEXETEZ.webp'
-import VEXGOLD from '../assets/img/VEXGOLD.webp'
-import VEXOFITS from '../assets/img/VEXOFITS.webp'
-import FAROVAX from '../assets/img/FAROVAX.webp'
-import RIFAVAX from '../assets/img/RIFAVAX.webp'
-import CALIVEXPLUS from '../assets/img/CALIVEXPLUS.webp'
-import VEXOGUT from '../assets/img/VEXOGUT.webp'
+// Pack photos live in src/assets/packs: NAME.webp (large) and NAME-s.webp (small).
+const files = import.meta.glob('../assets/packs/*.webp', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
 
-export const products = [
+export const packUrl = (pack, small = false) =>
+  files[`../assets/packs/${pack}${small ? '-s' : ''}.webp`];
 
-  {
-    id: 1,
-    name: 'MEROVEX 1.5',
-    type: 'Injection',
-    image: MEROVEX,
-    composition: 'Meropenem 1000 Mg + Sulbactum 500 Mg',
-  },
-  {
-    id: 2,
-    name: 'VEXOTUS',
-    type: 'Syrup',
-    image: VEXOTUS,
-    composition: 'Each 5 ML Dextramethorphan 10 Mg + Phenylephrine 5 Mg + CPM 2 Mg',
-  },
-  // {
-  //   id: 3,
-  //   name: 'CYPVEX',
-  //   type: 'Syrup',
-  //   image: Image1,
-  //   composition: '',
-  // },
-  // {
-  //   id: 4,
-  //   name: 'VEXO-GUT',
-  //   type: 'Sachets',
-  //   image: Image1,
-  //   composition: '',
-  // },
+export const packSrcSet = (pack) => `${packUrl(pack, true)} 480w, ${packUrl(pack)} 1000w`;
 
-  // {
-  //   id: 6,
-  //   name: 'GABAVEX-NT',
-  //   type: 'Tablets',
-  //   image: Image1,
-  //   composition: '',
-  // },
-  {
-    id: 7,
-    name: 'VEXETAZ 4.5',
-    type: 'Injection',
-    image: Image1,
-    composition: 'Piperacillin 4000 Mg + Tazobactum 500 Mg',
-  },
-  {
-    id: 8,
-    name: 'VEX-Q',
-    type: 'SoftGel Capsules',
-    image: VEXQ,
-    composition: 'Co Enzyme Q10, 100 Mg + Omega 3 Fatty Acid 150 Mg + Lycopene+ L Carnitine + A to Z Multivitamins + Antioxidants',
-  },
-  {
-    id: 9,
-    name: 'VEXEZONE 1.5',
-    type: 'Injection',
-    image: VEXEZONE,
-    composition: 'Cefaperozone 1000 Mg + Sulbactum 500 Mg',
-  },
-  // {
-  //   id: 10,
-  //   name: 'BUTACEF 1 GM',
-  //   type: 'Injection',
-  //   image: Image1,
-  //   composition: '',
-  // },
-  {
-    id: 11,
-    name: 'NERVEX',
-    type: 'Capsules',
-    image: NERVEX,
-    composition: 'Methyalcobalamin 1500 Mcg + ALA 100 Mg + Folic Acid 1.5 Mg + Pyridoxine 3 Mg',
-  },
-  {
-    id: 12,
-    name: 'NERVEX 2.5',
-    type: 'I.M/I.V Injection',
-    image: NERVEX25,
-    composition: 'Methyalcobalamin 2500 Mcg + Pyridoxine 100 Mg + Niacinamide 100 Mg',
-  },
-  {
-    id: 13,
-    name: 'RABIVEX-D',
-    type: 'SR Capsules',
-    image: RABIVEXD,
-    composition: 'Rabeprazole 20 Mg + Domperidone 30 Mg',
-  },
-  {
-    id: 14,
-    name: 'RABIVEX-LS',
-    type: 'SR Capsules',
-    image: RABIVEX,
-    composition: 'Rabeprazole 20 Mg + Levosulpiride 75 Mg SR',
-  },
-  {
-    id: 15,
-    name: 'CALIVEX-D3',
-    type: 'Tablets',
-    image: CALIVEX,
-    composition: 'Calcium Citrate 1000 Mg +  Magnesium 100 Mg + Vitamin D3 200IU + Zinic 4 Mg',
-  },
-  {
-    id: 16,
-    name: 'VEX-GOLD',
-    type: 'Capsules',
-    image: VEXGOLD,
-    composition: 'Omega 3 Fatty Acid + A to Z Multivitamins +  Antioxidants',
-  },
-  {
-    id: 17,
-    name: 'Vexepenem 1GM ',
-    type: 'Injection',
-    image: VEXEPENEM,
-    composition: 'Meropenem 1 GM',
-  },
-  {
-    id: 18,
-    name: 'Tazovex 4.5',
-    type: 'Injection',
-    image: Image1,
-    composition: 'Piperacillin 4000 Mg + Tazobactum 500 Mg',
-  },
+export const EMAIL = 'vexellapharmaceuticals@gmail.com';
+
+// The order here is the order on the page.
+// `packs` are the photos shown for that form in the scroll scene, left to right.
+export const forms = [
+  { id: 'injection', label: 'Injections', packs: ['MEROVEX', 'VEXEZONE', 'NERVEX25'] },
+  { id: 'capsule', label: 'Capsules', packs: ['RABIVEXD', 'NERVEX', 'VEXQ'] },
+  { id: 'tablet', label: 'Tablets', packs: ['CALIVEX', 'RIFAVAX'] },
+  { id: 'liquid', label: 'Syrups and drops', packs: ['VEXCOF', 'VEXOFITS', 'VEXOTUS', 'VEXOFIT'] },
+  { id: 'powder', label: 'Sachets and powder', packs: ['VEXOGUT'] },
 ];
 
+// To add a product: copy a block, give it a new id, and set
+//   form:   'injection' | 'capsule' | 'tablet' | 'liquid' | 'powder', or null if not known
+//   pack:   the photo name in src/assets/packs without .webp, or null if there is no photo
+//   framed: true when the photo is a flat label or has its own background (not a cut-out)
 export const productList = [
   {
     id: 1,
     name: "VEXEZONE 1.5 injection",
-    image: VEXEZONE,
-    composition: "Cefaperozone 1000 Mg + Sulbactum 500 Mg"
+    composition: "Cefaperozone 1000 Mg + Sulbactum 500 Mg",
+    form: 'injection',
+    pack: 'VEXEZONE',
   },
   {
     id: 2,
     name: "MEROVEX 1.5 injection",
-    image: MEROVEX,
-    composition: "Meropenem 1000 Mg + Sulbactum 500 Mg"
+    composition: "Meropenem 1000 Mg + Sulbactum 500 Mg",
+    form: 'injection',
+    pack: 'MEROVEX',
   },
   {
     id: 3,
     name: "NERVEX  Sofgel Cap",
-    image: NERVEX,
-    composition: "Methyalcobalamin 1500 Mcg + ALA 100 Mg + Folic Acid 1.5 Mg + Pyridoxine 3 Mg"
+    composition: "Methyalcobalamin 1500 Mcg + ALA 100 Mg + Folic Acid 1.5 Mg + Pyridoxine 3 Mg",
+    form: 'capsule',
+    pack: 'NERVEX',
   },
   {
     id: 4,
     name: "NERVEX 2.5 injection",
-    image: NERVEX25,
-    composition: "Methyalcobalamin 2500 Mcg + Pyridoxine 100 Mg + Niacinamide 100 Mg"
+    composition: "Methyalcobalamin 2500 Mcg + Pyridoxine 100 Mg + Niacinamide 100 Mg",
+    form: 'injection',
+    pack: 'NERVEX25',
   },
   {
     id: 5,
     name: "TAZOVEX 4.5 injection",
-    image: TAZOVEX,
-    composition: "Piperacillin 4000 Mg + Tazobactum 500 Mg"
+    composition: "Piperacillin 4000 Mg + Tazobactum 500 Mg",
+    form: 'injection',
+    pack: 'TAZOVEX',
   },
   {
     id: 6,
     name: "RABIVEX LS Cap",
-    image: RABIVEX,
-    composition: "Rabeprazole 20 Mg + Levosulpiride 75 Mg SR"
+    composition: "Rabeprazole 20 Mg + Levosulpiride 75 Mg SR",
+    form: 'capsule',
+    pack: 'RABIVEX',
   },
   {
     id: 7,
     name: "RABIVEX D Cap",
-    image: RABIVEXD,
-    composition: "Rabeprazole 20 Mg + Domperidone 30 Mg"
+    composition: "Rabeprazole 20 Mg + Domperidone 30 Mg",
+    form: 'capsule',
+    pack: 'RABIVEXD',
   },
   {
     id: 8,
     name: "VEX - Q10 Cap",
-    image: VEXQ,
-    composition: "Co Enzyme Q10, 100 Mg + Omega 3 Fatty Acid 150 Mg + Lycopene+ L Carnitine + A to Z Multivitamins + Antioxidants"
+    composition: "Co Enzyme Q10, 100 Mg + Omega 3 Fatty Acid 150 Mg + Lycopene+ L Carnitine + A to Z Multivitamins + Antioxidants",
+    form: 'capsule',
+    pack: 'VEXQ',
   },
   {
     id: 9,
     name: "CALIVEX D3 Tablets",
-    image: CALIVEX,
-    composition: "Calcium Citrate 1000 Mg +  Magnesium 100 Mg + Vitamin D3 200IU + Zinic 4 Mg"
+    composition: "Calcium Citrate 1000 Mg +  Magnesium 100 Mg + Vitamin D3 200IU + Zinic 4 Mg",
+    form: 'tablet',
+    pack: 'CALIVEX',
   },
   {
     id: 10,
     name: "VEXOTUS SYP 100 ML & 60 ML",
-    image: VEXOTUS,
-    composition: "Each 5 ML Dextramethorphan 10 Mg + Phenylephrine 5 Mg + CPM 2 Mg"
+    composition: "Each 5 ML Dextramethorphan 10 Mg + Phenylephrine 5 Mg + CPM 2 Mg",
+    form: 'liquid',
+    pack: 'VEXOTUS',
   },
   {
     id: 11,
     name: "VEXOFIT Drops 30 ML",
-    image: VEXOFIT,
-    composition: "Multivitamins+ Antioxidants With DHA & Zinc"
+    composition: "Multivitamins+ Antioxidants With DHA & Zinc",
+    form: 'liquid',
+    pack: 'VEXOFIT',
   },
   {
     id: 12,
     name: "VEXEPENEM 1GM",
-    image: VEXEPENEM,
-    composition: "Meropenem 1000 Mg"
+    composition: "Meropenem 1000 Mg",
+    form: 'injection',
+    pack: 'VEXEPENEM',
   },
   {
     id: 13,
     name: "VEX- GOLD Cap",
-    image: VEXGOLD,
-    composition: "Omega 3 Fatty Acid + A to Z Multivitamins +  Antioxidants"
+    composition: "Omega 3 Fatty Acid + A to Z Multivitamins +  Antioxidants",
+    form: 'capsule',
+    pack: 'VEXGOLD',
   },
-
   {
     id: 14,
     name: "VEXETAZ 4.5 injection",
-    image: VEXETEZ,
-    composition: "Piperacillin 4000 Mg + Tazobactum 500 Mg"
+    composition: "Piperacillin 4000 Mg + Tazobactum 500 Mg",
+    form: 'injection',
+    pack: 'VEXETAZ',
   },
-
-
   {
     id: 15,
     name: "VEX- COF Syrup 100 ML & 60 ML",
-    image: VEXCOF,
-    composition: "Each 5 ML, Terbutaline 1.25 Mg + Ambroxol Hydrochloride 15 Mg + Guaphenesine 50 Mg + Menthol 1 Mg"
+    composition: "Each 5 ML, Terbutaline 1.25 Mg + Ambroxol Hydrochloride 15 Mg + Guaphenesine 50 Mg + Menthol 1 Mg",
+    form: 'liquid',
+    pack: 'VEXCOF',
   },
-
   {
     id: 16,
     name: "VEXOFIT Syrup  200 ML  & 100 ML",
-    image: VEXOFITS,
-    composition: "Multivitamins+ Antioxidants with DHA"
+    composition: "Multivitamins+ Antioxidants with DHA",
+    form: 'liquid',
+    pack: 'VEXOFITS',
   },
-
   {
     id: 17,
     name: "BUTACEF 1 GM injection",
-    image: BUTACEF,
-    composition: "Ceftriaxone Sodium 1 GM"
+    composition: "Ceftriaxone Sodium 1 GM",
+    form: 'injection',
+    pack: 'BUTACEF',
   },
   {
     id: 29,
     name: "VEXOGUT",
-    image: VEXOGUT,
-    composition: "Bourlardii 250 mg"
-  }, 
+    composition: "Bourlardii 250 mg",
+    form: 'powder',
+    pack: 'VEXOGUT',
+    framed: true,
+  },
   {
     id: 30,
     name: "CALIVEX PLUS",
-    image: CALIVEXPLUS,
-    composition: "Calcitrol + Calcium Citrate Malate + Methylcobalamin + Vitamin K2-7"
+    composition: "Calcitrol + Calcium Citrate Malate + Methylcobalamin + Vitamin K2-7",
+    form: 'capsule',
+    pack: 'CALIVEXPLUS',
+    framed: true,
   },
   {
     id: 31,
     name: "RIFAVAX 400",
-    image: RIFAVAX,
-    composition: ""
+    composition: "",
+    form: 'tablet',
+    pack: 'RIFAVAX',
+    framed: true,
   },
   {
     id: 32,
     name: "FAROVAX 300",
-    image: FAROVAX,
-    composition: "Faropenem Sodium Tablets 300mg"
+    composition: "Faropenem Sodium Tablets 300mg",
+    form: 'tablet',
+    pack: 'FAROVAX',
+    framed: true,
   },
   {
     id: 18,
     name: "CYPOVEX Syrup 200 ML",
-    image: Image1,
-    composition: "Cyproheptadine, tricholine citrate and sorbitol"
+    composition: "Cyproheptadine, tricholine citrate and sorbitol",
+    form: 'liquid',
+    pack: null,
   },
   {
     id: 19,
     name: "GABAVEX-NT 400 Tablet",
-    image: Image1,
-    composition: "Gabapenten 400 Mg + Nortripline 10 Mg"
+    composition: "Gabapenten 400 Mg + Nortripline 10 Mg",
+    form: 'tablet',
+    pack: null,
   },
   {
     id: 20,
     name: "ACECLOVEX- SP",
-    image: Image1,
-    composition: "Aceclofenic+ Paracetamol+ Serrotiopeptidase"
+    composition: "Aceclofenic+ Paracetamol+ Serrotiopeptidase",
+    form: null,
+    pack: null,
   },
-
   {
     id: 21,
     name: "NERVEX -P Cap",
-    image: Image1,
-    composition: "Methyalcobalamin+ Pregabalamin"
+    composition: "Methyalcobalamin+ Pregabalamin",
+    form: 'capsule',
+    pack: null,
   },
   {
     id: 22,
     name: "VEX-KAST Tablet",
-    image: Image1,
-    composition: "Fexofenedine + Montulokast"
+    composition: "Fexofenedine + Montulokast",
+    form: 'tablet',
+    pack: null,
   },
   {
     id: 23,
     name: "AZIVEX- 500 Tablet",
-    image: Image1,
-    composition: "Azithromycin 500 Mg"
+    composition: "Azithromycin 500 Mg",
+    form: 'tablet',
+    pack: null,
   },
   {
     id: 24,
     name: "AZIVEX-250 Mg",
-    image: Image1,
-    composition: "Azithromycin 250 Mg"
+    composition: "Azithromycin 250 Mg",
+    form: null,
+    pack: null,
   },
   {
     id: 25,
     name: "AZIVEX-100",
-    image: Image1,
-    composition: "Azithromycin 100 Mg"
+    composition: "Azithromycin 100 Mg",
+    form: null,
+    pack: null,
   },
   {
     id: 26,
     name: "PROTIVEX Powder",
-    image: Image1,
-    composition: "High Quality Protein Powder"
+    composition: "High Quality Protein Powder",
+    form: 'powder',
+    pack: null,
   },
   {
     id: 27,
     name: "ESOVEX-D Cap",
-    image: Image1,
-    composition: "Esomeprazole + Domperidone"
+    composition: "Esomeprazole + Domperidone",
+    form: 'capsule',
+    pack: null,
   },
   {
     id: 28,
     name: "ACECLOVEX- TH Tablet",
-    image: Image1,
-    composition: "Thiocolchicoside + aceclofenac + paracetamol"
-  }
-
+    composition: "Thiocolchicoside + aceclofenac + paracetamol",
+    form: 'tablet',
+    pack: null,
+  },
 ];
+
+// Lets people find a product by the usual spelling as well as the one on the list.
+const otherSpellings = {
+  sulbactum: 'sulbactam',
+  tazobactum: 'tazobactam',
+  cefaperozone: 'cefoperazone',
+  methyalcobalamin: 'methylcobalamin',
+  sofgel: 'softgel',
+  zinic: 'zinc',
+  dextramethorphan: 'dextromethorphan',
+  cpm: 'chlorpheniramine',
+  guaphenesine: 'guaifenesin guaiphenesin',
+  bourlardii: 'boulardii saccharomyces',
+  calcitrol: 'calcitriol',
+  gabapenten: 'gabapentin',
+  nortripline: 'nortriptyline',
+  aceclofenic: 'aceclofenac',
+  serrotiopeptidase: 'serratiopeptidase',
+  pregabalamin: 'pregabalin',
+  fexofenedine: 'fexofenadine',
+  montulokast: 'montelukast',
+  rifavax: 'rifaximin',
+};
+
+const squash = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+const index = new Map(
+  productList.map((p) => {
+    const words = `${p.name} ${p.composition} ${p.form ?? ''}`.toLowerCase();
+    const extra = Object.keys(otherSpellings)
+      .filter((k) => words.includes(k))
+      .map((k) => otherSpellings[k])
+      .join(' ');
+    return [p.id, squash(`${words} ${extra}`)];
+  }),
+);
+
+export const findProducts = (query, form) => {
+  const parts = query.split(/\s+/).map(squash).filter(Boolean);
+  return productList.filter(
+    (p) =>
+      (form === 'all' || p.form === form) && parts.every((w) => index.get(p.id).includes(w)),
+  );
+};

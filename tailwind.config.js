@@ -1,11 +1,19 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        // Taken from the Vexella logo
+        navy: '#04304b',
+        teal: '#1fb6c9',
+        orange: '#f6a02c',
+        red: '#c8232c',
+      },
+      fontFamily: {
+        sans: ['"Anek Latin"', 'system-ui', 'sans-serif'],
+      },
+    },
   },
   plugins: [],
-}
+};

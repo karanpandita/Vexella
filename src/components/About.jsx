@@ -1,24 +1,68 @@
-import React from 'react';
+import { gsap, useMotion } from '../lib/gsap';
 
-const About = () => {
-    return (
-        <section id="about" className="bg-gradient-to-b from-blue-50 to-white py-20">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 className="text-3xl font-bold text-center text-gray-800 mb-8">About Us</h2>
-                <div className="grid grid-cols-1">
-                    <div className="space-y-6">
-                        <p className="text-gray-600 text-lg leading-relaxed">
-                            Vexella Pharmaceuticals Pvt Ltd is a Pvt limited company of General Medicines, Pharmaceutical Medicines, Medical Tablets, etc. These Pharmaceutical Tablets comprise an exact composition of active ingredients that ensures a high level of effectiveness as well as purity. These medicines are highly recommended and prescribed by doctors for treating various ailments.
-                        </p>
-                        <p className="text-gray-600 text-lg leading-relaxed">
-                            Pharmaceutical Medicines include nutritional supplements & vitamins, iron compounds, enzymes, haemostatics, anti-allergens, anti-virals, and muscle relaxants. Our Pharmaceutical Medicines conform to international standards of quality and are sourced from carefully selected vendors.
-                        </p>
+const range = [
+  'Nutritional supplements and vitamins',
+  'Iron compounds',
+  'Enzymes',
+  'Haemostatics',
+  'Anti-allergens',
+  'Anti-virals',
+  'Muscle relaxants',
+];
 
-                    </div>
-                </div>
-            </div>
-        </section>
-    );
-};
+export default function About() {
+  const ref = useMotion((section) => {
+    const q = gsap.utils.selector(section);
+    gsap.from(q('.about-text > *'), {
+      y: 48,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.1,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: section, start: 'top 65%', once: true },
+    });
 
-export default About;
+    // Each line lights up and slides in as it nears the middle of the screen.
+    q('.range li').forEach((line) => {
+      gsap.fromTo(
+        line,
+        { opacity: 0.4, x: 0 },
+        {
+          opacity: 1,
+          x: 24,
+          ease: 'none',
+          scrollTrigger: { trigger: line, start: 'top 84%', end: 'top 54%', scrub: 0.3 },
+        },
+      );
+    });
+  });
+
+  return (
+    <section id="about" className="about" ref={ref}>
+      <div className="wrap about-grid">
+        <div className="about-text">
+          <h2>About us</h2>
+          <p>
+            Vexella Pharmaceuticals Pvt Ltd is a private limited company in general medicines,
+            pharmaceutical medicines and medical tablets. Our tablets have an exact composition of
+            active ingredients that ensures a high level of effectiveness and purity. These
+            medicines are highly recommended and prescribed by doctors for treating various
+            ailments.
+          </p>
+          <p>
+            Our medicines conform to international standards of quality and are sourced from
+            carefully selected vendors.
+          </p>
+        </div>
+        <div>
+          <h3 id="range-title">Our medicines include</h3>
+          <ul className="range" aria-labelledby="range-title">
+            {range.map((r) => (
+              <li key={r}>{r}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
