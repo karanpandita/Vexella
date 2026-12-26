@@ -1,5 +1,5 @@
 import Pack from './Pack';
-import { productList } from '../constants';
+import { cleanName, productList } from '../constants';
 import { gsap, useMotion } from '../lib/gsap';
 
 // h: height next to the tallest pack. r: width divided by height.
@@ -21,26 +21,6 @@ const lineup = [
 export default function Hero() {
   const ref = useMotion((section) => {
     const q = gsap.utils.selector(section);
-    const ribbon = q('.ribbon path')[0];
-    const length = ribbon.getTotalLength();
-
-    // On load: the words rise, the packs land on the shelf, the ribbon draws itself.
-    gsap
-      .timeline({ defaults: { ease: 'power3.out' } })
-      .from(q('h1 span > span'), { yPercent: 110, duration: 0.9, stagger: 0.09 })
-      .from(
-        q('.lineup li'),
-        { yPercent: 118, duration: 0.95, stagger: { each: 0.05, from: 'center' } },
-        0.15,
-      )
-      .from(q('.hero-side'), { y: 24, opacity: 0, duration: 0.7 }, 0.35)
-      .fromTo(
-        ribbon,
-        { strokeDasharray: `${length} ${length}`, strokeDashoffset: length },
-        { strokeDashoffset: 0, duration: 1.8, ease: 'power2.inOut' },
-        0.3,
-      );
-
     // On scroll: the shelf slides past while the words hang back.
     const scrollTrigger = { trigger: section, start: 'top top', end: 'bottom top', scrub: 0.6 };
     gsap.to(q('.lineup'), { xPercent: -16, ease: 'none', scrollTrigger });
@@ -53,19 +33,19 @@ export default function Hero() {
       <div className="wrap hero-copy">
         <h1>
           <span>
-            <span>Every pack,</span>
+            <span>Prescription medicines</span>
           </span>{' '}
           <span>
-            <span>and what’s in it</span>
+            <span>and nutrition products</span>
           </span>
         </h1>
         <div className="hero-side">
           <p>
-            Vexella Pharmaceuticals supplies medicines and nutrition products. Look up any of them
-            here by name or ingredient.
+            Vexella Pharmaceuticals is a pharmaceutical company in Mumbai, with an administrative
+            office in Jammu.
           </p>
           <a className="button" href="#product">
-            See all {productList.length} products
+            View all {productList.length} products
           </a>
         </div>
       </div>
@@ -74,24 +54,23 @@ export default function Hero() {
         <svg className="ribbon" viewBox="0 0 1440 560" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <linearGradient id="ribbon-fill" gradientUnits="userSpaceOnUse" x1="0" x2="1440">
-              <stop offset="0" stopColor="#f6a02c" />
-              <stop offset=".5" stopColor="#ffc46b" />
-              <stop offset="1" stopColor="#ef8e17" />
+              <stop offset="0" stopColor="#1fb6c9" />
+              <stop offset=".5" stopColor="#f6a02c" />
+              <stop offset="1" stopColor="#1fb6c9" />
             </linearGradient>
           </defs>
           <path
             d="M-80 330C90 90 300 -20 420 150C530 306 610 470 760 420C930 362 900 40 1110 60C1290 78 1320 300 1540 130"
             fill="none"
             stroke="url(#ribbon-fill)"
-            strokeWidth="34"
           />
         </svg>
         <ul className="lineup" aria-label="Some of the Vexella packs">
-          {lineup.map(({ pack, h, r }) => (
-            <li key={pack} style={{ '--h': h, '--r': r }}>
+          {lineup.map(({ pack, h, r }, i) => (
+            <li key={pack} style={{ '--h': h, '--r': r, '--i': Math.abs(i - 5.5) }}>
               <Pack
                 pack={pack}
-                alt={productList.find((p) => p.pack === pack).name}
+                alt={`${cleanName(productList.find((p) => p.pack === pack))} pack`}
                 sizes="(min-width: 900px) 420px, 240px"
                 eager
               />

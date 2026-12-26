@@ -1,0 +1,135 @@
+import { cleanName, EMAIL, forms, inRange, productList, ranges } from './constants';
+
+export const SITE = 'https://www.vexellapharmaceuticals.com';
+export const COMPANY = 'Vexella Pharmaceuticals';
+
+const list = (words) => words.join(', ').replace(/, ([^,]*)$/, ' and $1');
+
+// Small first letter inside a sentence, except for names such as DHA and L-carnitine.
+const small = (word) =>
+  /^[A-Z][a-z]/.test(word) && !word.startsWith('Saccharomyces')
+    ? word[0].toLowerCase() + word.slice(1)
+    : word;
+
+const organization = {
+  '@type': 'Organization',
+  '@id': `${SITE}/#organization`,
+  name: COMPANY,
+  legalName: 'Vexella Pharmaceuticals Pvt Ltd',
+  url: `${SITE}/`,
+  logo: `${SITE}/logo-square.png`,
+  email: EMAIL,
+  address: [
+    {
+      '@type': 'PostalAddress',
+      streetAddress: 'A/401, Raj Anmol 2, L.M Road, Borivali West',
+      addressLocality: 'Mumbai',
+      addressRegion: 'Maharashtra',
+      postalCode: '400103',
+      addressCountry: 'IN',
+    },
+    {
+      '@type': 'PostalAddress',
+      streetAddress: 'Plot 84/7A, Talab Tillo, Bohri',
+      addressLocality: 'Jammu',
+      addressRegion: 'Jammu and Kashmir',
+      postalCode: '180002',
+      addressCountry: 'IN',
+    },
+  ],
+};
+
+const crumbs = (...steps) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: [['Home', '/'], ...steps].map(([name, path], i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name,
+    item: SITE + path,
+  })),
+});
+
+const productPage = (p) => {
+  const name = cleanName(p);
+  const path = `/products/${p.slug}`;
+  const range = ranges.find((r) => r.id === p.range);
+  const form = forms.find((f) => f.id === p.form);
+  const supplement = range.id === 'vitamins-and-nutrition' && !p.rx;
+  return {
+    path,
+    view: 'product',
+    id: p.id,
+    title: `${name}: ${list(p.actives.slice(0, 3).map(small))} | ${COMPANY}`,
+    description: `${name} by ${COMPANY} contains ${list(p.actives.map(small))}. ${p.kind}. See the composition, form and pack details.`,
+    data: [
+      crumbs([range.label, `/range/${range.id}`], [name, path]),
+      {
+        '@type': 'MedicalWebPage',
+        name,
+        url: SITE + path,
+        publisher: { '@id': `${SITE}/#organization` },
+        about: {
+          '@type': supplement ? 'DietarySupplement' : 'Drug',
+          name,
+          activeIngredient: p.actives,
+          ...(form && { dosageForm: form.one }),
+          ...(supplement
+            ? { description: p.kind }
+            : { drugClass: { '@type': 'DrugClass', name: p.kind } }),
+          ...(p.rx && { prescriptionStatus: 'https://schema.org/PrescriptionOnly' }),
+          ...(p.warning && { warning: p.warning }),
+        },
+      },
+    ],
+  };
+};
+
+const rangePage = (r) => {
+  const path = `/range/${r.id}`;
+  return {
+    path,
+    view: 'range',
+    id: r.id,
+    title: `${r.label}: ${inRange(r.id).length} products | ${COMPANY}`,
+    description: `${r.label} from ${COMPANY}. ${r.text}`,
+    data: [crumbs([r.label, path])],
+  };
+};
+
+export const home = {
+  path: '/',
+  view: 'home',
+  title: `${COMPANY} | Prescription medicines and nutrition products`,
+  description: `${COMPANY} is a pharmaceutical company in Mumbai with an office in Jammu. Browse ${productList.length} injections, capsules, tablets and syrups with their compositions.`,
+  data: [
+    organization,
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE}/#website`,
+      name: COMPANY,
+      alternateName: 'Vexella',
+      url: `${SITE}/`,
+      publisher: { '@id': `${SITE}/#organization` },
+    },
+  ],
+};
+
+const table = {
+  path: '/products',
+  view: 'table',
+  title: `Product list with compositions | ${COMPANY}`,
+  description: `The full ${COMPANY} product list: ${productList.length} brands with their composition, form and class of medicine, from A to Z.`,
+  data: [crumbs(['Product list', '/products'])],
+};
+
+export const notFound = {
+  path: '/404',
+  view: 'missing',
+  title: `Page not found | ${COMPANY}`,
+  description: '',
+  data: [],
+};
+
+export const pages = [home, table, ...ranges.map(rangePage), ...productList.map(productPage)];
+
+export const findPage = (path) => pages.find((p) => p.path === path) ?? notFound;

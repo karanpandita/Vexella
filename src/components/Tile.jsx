@@ -1,4 +1,5 @@
 import Pack from './Pack';
+import { cleanName } from '../constants';
 
 // Simple drawings for products that have no pack photo yet.
 const drawings = {
@@ -53,12 +54,12 @@ const drawings = {
   ),
 };
 
-export default function Tile({ product, sizes }) {
+export default function Tile({ product, sizes, eager }) {
   const form = product.form ?? 'none';
   return (
-    <span className="tile" data-form={form} data-framed={product.framed}>
+    <span className="tile" data-framed={product.framed}>
       {product.pack ? (
-        <Pack pack={product.pack} sizes={sizes} />
+        <Pack pack={product.pack} sizes={sizes} alt={`${cleanName(product)} pack`} eager={eager} />
       ) : (
         <>
           <svg viewBox="0 0 120 120" aria-hidden="true">

@@ -11,8 +11,8 @@ export default {
         red: '#c8232c',
       },
       fontFamily: {
-        sans: ['"Atkinson Hyperlegible Next"', 'system-ui', 'sans-serif'],
-        serif: ['Newsreader', 'Georgia', 'serif'],
+        sans: ['"Red Hat Text"', '"Segoe UI"', 'sans-serif'],
+        display: ['"Red Hat Display"', '"Segoe UI"', 'sans-serif'],
       },
     },
   },

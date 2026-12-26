@@ -1,18 +1,14 @@
-import { useDeferredValue, useEffect, useMemo, useState } from 'react';
-import ProductDialog from './ProductDialog';
-import Tile from './Tile';
-import { findProducts, forms, groups, productList } from '../constants';
+import { useDeferredValue, useEffect, useMemo } from 'react';
+import Card from './Card';
+import { findProducts, forms, productList } from '../constants';
 import { gsap, ScrollTrigger, useMotion } from '../lib/gsap';
+import { href } from '../lib/href';
 
-const byForm = [{ id: 'all', label: 'All' }, ...forms];
+const filters = [{ id: 'all', label: 'All' }, ...forms];
 
 export default function Catalogue({ filter, setFilter, query, setQuery }) {
-  const [open, setOpen] = useState(null);
   const deferred = useDeferredValue(query);
   const found = useMemo(() => findProducts(deferred, filter), [deferred, filter]);
-  // A group picked in the About section shows as one more button in the row.
-  const group = groups.find((g) => g.id === filter);
-  const filters = group ? [group, ...byForm] : byForm;
   const filtered = filter !== 'all' || deferred.trim() !== '';
 
   const ref = useMotion((section) => {
@@ -69,9 +65,10 @@ export default function Catalogue({ filter, setFilter, query, setQuery }) {
         </div>
       </div>
       <div className="wrap">
-        <p className="catalogue-note">
+        <p className="note">
           Medicines marked as prescription are sold only on a doctor’s prescription. If a product
-          has no mark, go by its label or ask a pharmacist.
+          has no mark, go by its label or ask a pharmacist.{' '}
+          <a href={href('/products')}>See the full list with compositions</a>
         </p>
       </div>
 
@@ -97,20 +94,7 @@ export default function Catalogue({ filter, setFilter, query, setQuery }) {
         {found.length > 0 ? (
           <ul className="cards">
             {found.map((p) => (
-              <li key={p.id} className="card">
-                <button type="button" onClick={() => setOpen(p)} aria-haspopup="dialog">
-                  <Tile product={p} sizes="(min-width: 700px) 300px, 130px" />
-                  <span className="card-text">
-                    <span className="card-name">{p.name}</span>
-                    <span className="card-kind">{p.kind}</span>
-                    {(p.composition || p.onPack) && (
-                      <span className="card-made">{p.composition || p.onPack}</span>
-                    )}
-                    {p.rx && <span className="card-rx">Prescription medicine</span>}
-                    {p.warning && <span className="card-warning">{p.warning}</span>}
-                  </span>
-                </button>
-              </li>
+              <Card key={p.id} product={p} />
             ))}
           </ul>
         ) : (
@@ -124,8 +108,6 @@ export default function Catalogue({ filter, setFilter, query, setQuery }) {
           </div>
         )}
       </div>
-
-      <ProductDialog product={open} onClose={() => setOpen(null)} />
     </section>
   );
 }

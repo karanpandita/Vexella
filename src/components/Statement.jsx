@@ -1,7 +1,7 @@
 import { gsap, useMotion } from '../lib/gsap';
 
 const text =
-  'We supply prescription medicines and nutrition products from Mumbai and Jammu. This site shows what each one contains, so a doctor, chemist or distributor can check it in a few seconds.';
+  'Vexella Pharmaceuticals supplies antibiotics and gastroenterology, respiratory, neurology and nutrition products. Doctors, chemists and distributors can check what each one contains here.';
 
 export default function Statement() {
   // The words darken one by one as the paragraph moves up the screen.
@@ -19,7 +19,7 @@ export default function Statement() {
   });
 
   return (
-    <section className="statement" ref={ref}>
+    <section className="statement" ref={ref} aria-label="What we do">
       <p className="wrap">
         {text.split(' ').map((w, i) => (
           <span className="word" key={i}>

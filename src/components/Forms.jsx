@@ -1,16 +1,8 @@
 import { useRef, useState } from 'react';
 import Pack from './Pack';
-import { forms, productList } from '../constants';
+import { cleanName, forms, productList } from '../constants';
 import { gsap, ScrollTrigger, useMotion } from '../lib/gsap';
-
-const ground = {
-  injection: '#04304b',
-  capsule: '#f6a02c',
-  tablet: '#bfe8ee',
-  liquid: '#b51d27',
-  powder: '#1fb6c9',
-};
-const isDark = (id) => (id === 'injection' || id === 'liquid' ? true : undefined);
+import { href } from '../lib/href';
 
 export default function Forms({ onShow }) {
   const [active, setActive] = useState(0);
@@ -20,11 +12,8 @@ export default function Forms({ onShow }) {
   // Without motion the five panels are simply stacked.
   const ref = useMotion((section) => {
     const q = gsap.utils.selector(section);
-    const stage = q('.stage')[0];
     const panels = q('.panel');
     const last = panels.length - 1;
-    section.classList.add('is-scene');
-    gsap.set(stage, { backgroundColor: ground[forms[0].id] });
     gsap.set(panels.slice(1), { autoAlpha: 0 });
 
     // One unit of the timeline is one form.
@@ -33,8 +22,7 @@ export default function Forms({ onShow }) {
       const packs = panel.querySelectorAll('.cluster li');
       const words = panel.querySelector('.panel-text');
       if (i > 0) {
-        tl.to(stage, { backgroundColor: ground[forms[i].id], duration: 0.24 }, i - 0.12)
-          .set(panel, { autoAlpha: 1 }, i - 0.02)
+        tl.set(panel, { autoAlpha: 1 }, i - 0.02)
           .fromTo(words, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.16 }, i)
           .fromTo(
             packs,
@@ -68,7 +56,6 @@ export default function Forms({ onShow }) {
 
     return () => {
       trigger.current = null;
-      section.classList.remove('is-scene');
     };
   }, '(min-height: 540px)');
 
@@ -89,7 +76,6 @@ export default function Forms({ onShow }) {
           className="forms-nav"
           role="group"
           aria-label="Go to a form"
-          data-dark={isDark(forms[active].id)}
         >
           {forms.map((f, i) => (
             <button
@@ -105,19 +91,16 @@ export default function Forms({ onShow }) {
         {forms.map((f) => {
           const items = productList.filter((p) => p.form === f.id);
           return (
-            <article
-              key={f.id}
-              className="panel"
-              style={{ '--ground': ground[f.id] }}
-              data-dark={isDark(f.id)}
-            >
+            <article key={f.id} className="panel">
               <div className="wrap panel-grid">
                 <div className="panel-text">
                   <h3>{f.label}</h3>
                   <p className="panel-intro">{f.intro}</p>
                   <ul className="panel-list">
                     {items.map((p) => (
-                      <li key={p.id}>{p.name}</li>
+                      <li key={p.id}>
+                        <a href={href(`/products/${p.slug}`)}>{cleanName(p)}</a>
+                      </li>
                     ))}
                   </ul>
                   <button type="button" className="button" onClick={() => onShow(f.id)}>

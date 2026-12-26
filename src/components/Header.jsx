@@ -1,19 +1,21 @@
 import { useEffect, useState } from 'react';
 import mark from '../assets/logo-mark.webp';
 import { ScrollTrigger } from '../lib/gsap';
+import { href } from '../lib/href';
 
 const links = [
   { id: 'product', label: 'Products' },
-  { id: 'about', label: 'About' },
+  { id: 'about', label: 'About us' },
   { id: 'contact', label: 'Contact' },
 ];
 
-export default function Header() {
+export default function Header({ onHome }) {
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState('');
 
   // Marks the link of the section on screen.
   useEffect(() => {
+    if (!onHome) return undefined;
     const triggers = links.map(({ id }) =>
       ScrollTrigger.create({
         trigger: `#${id}`,
@@ -23,7 +25,7 @@ export default function Header() {
       }),
     );
     return () => triggers.forEach((t) => t.kill());
-  }, []);
+  }, [onHome]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -34,19 +36,17 @@ export default function Header() {
 
   return (
     <header className="header">
-      <div className="header-bar">
-        <a href="#home" className="brand" onClick={() => setOpen(false)}>
+      <div className="wrap header-bar">
+        <a href={onHome ? '#home' : href('/')} className="brand" onClick={() => setOpen(false)}>
           <img src={mark} alt="" width="58" height="48" />
-          <span>
-            Vexella <span className="brand-second">Pharmaceuticals</span>
-          </span>
+          Vexella Pharmaceuticals
         </a>
 
         <nav id="menu" aria-label="Main" className={open ? 'menu is-open' : 'menu'}>
           {links.map(({ id, label }) => (
             <a
               key={id}
-              href={`#${id}`}
+              href={onHome ? `#${id}` : href(`/#${id}`)}
               aria-current={current === id ? 'true' : undefined}
               onClick={() => setOpen(false)}
             >

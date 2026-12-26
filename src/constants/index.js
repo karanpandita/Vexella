@@ -1,16 +1,21 @@
-// Pack photos live in src/assets/packs: NAME.webp (large) and NAME-s.webp (small).
-const files = import.meta.glob('../assets/packs/*.webp', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-});
+// Pack photos live in src/assets/packs. A photo named after a product's slug, such as
+// azivex-500-tablets.png, is used for that product by itself. NAME-s is an optional small copy.
+const files = Object.fromEntries(
+  Object.entries(
+    import.meta.glob('../assets/packs/*.{webp,png,jpg,jpeg}', {
+      eager: true,
+      query: '?url',
+      import: 'default',
+    }),
+  ).map(([path, url]) => [path.match(/([^/]+)\.\w+$/)[1], url]),
+);
 
-export const packUrl = (pack, small = false) =>
-  files[`../assets/packs/${pack}${small ? '-s' : ''}.webp`];
+export const packUrl = (pack, small = false) => (small && files[`${pack}-s`]) || files[pack];
 
-export const packSrcSet = (pack) => `${packUrl(pack, true)} 480w, ${packUrl(pack)} 1000w`;
+export const packSrcSet = (pack) =>
+  files[`${pack}-s`] ? `${files[`${pack}-s`]} 480w, ${files[pack]} 1000w` : undefined;
 
-export const EMAIL = 'vexellapharmaceuticals@gmail.com';
+export const EMAIL = 'info@vexellapharmaceuticals.com';
 
 // The order here is the order on the page.
 // `packs` are the photos shown for that form in the scroll scene, left to right.
@@ -18,62 +23,90 @@ export const forms = [
   {
     id: 'injection',
     label: 'Injections',
+    one: 'Injection',
     intro: 'Antibiotics and a B-vitamin injection, for I.V. or I.M. use as the pack states.',
     packs: ['MEROVEX', 'VEXEZONE', 'NERVEX25'],
   },
   {
     id: 'capsule',
     label: 'Capsules',
+    one: 'Capsule',
     intro: 'Rabeprazole and esomeprazole combinations, B vitamins, calcium, and multivitamins with omega 3.',
     packs: ['RABIVEXD', 'NERVEX', 'VEXQ'],
   },
   {
     id: 'tablet',
     label: 'Tablets',
+    one: 'Tablet',
     intro: 'Antibiotics, calcium with vitamin D3, and combination tablets.',
     packs: ['CALIVEX', 'RIFAVAX'],
   },
   {
     id: 'liquid',
     label: 'Syrups and drops',
+    one: 'Oral liquid',
     intro: 'Cough syrups, multivitamin syrup and drops, and an antihistamine syrup.',
     packs: ['VEXCOF', 'VEXOFITS', 'VEXOTUS', 'VEXOFIT'],
   },
   {
     id: 'powder',
     label: 'Sachets and powder',
+    one: 'Powder',
     intro: 'A probiotic sachet and a protein powder.',
     packs: ['VEXOGUT'],
   },
 ];
 
-// The groups on the About section, counted from productList.
-export const groups = [
-  { id: 'antibiotic', label: 'Antibiotics' },
-  { id: 'nutrition', label: 'Vitamins and nutrition' },
-  { id: 'ppi', label: 'Proton pump inhibitors' },
-  { id: 'cough', label: 'Cough syrups' },
-  { id: 'antihistamine', label: 'Antihistamines' },
-  { id: 'gabapentinoid', label: 'Gabapentinoids' },
-  { id: 'aceclofenac', label: 'Aceclofenac combinations' },
+// The product range, by medical area. Each one has a page at /range/ID.
+export const ranges = [
+  {
+    id: 'anti-infectives',
+    label: 'Anti-infectives',
+    text: 'Injectable and oral antibiotics: cephalosporins, carbapenems, penicillin combinations, macrolides, a penem and a rifamycin.',
+  },
+  {
+    id: 'gastroenterology',
+    label: 'Gastroenterology',
+    text: 'Proton pump inhibitor capsules with domperidone or levosulpiride, and a probiotic sachet.',
+  },
+  {
+    id: 'respiratory-and-allergy',
+    label: 'Respiratory and allergy',
+    text: 'Cough syrups, an antihistamine syrup, and fexofenadine with montelukast.',
+  },
+  {
+    id: 'neurology-and-pain',
+    label: 'Neurology and pain',
+    text: 'Gabapentin and pregabalin combinations, and aceclofenac combinations.',
+  },
+  {
+    id: 'vitamins-and-nutrition',
+    label: 'Vitamins and nutrition',
+    text: 'Vitamin B12 capsules and injection, calcium with vitamin D3, multivitamins and a protein powder.',
+  },
 ];
 
 // To add a product: copy a block, give it a new id, and set
 //   form:   'injection' | 'capsule' | 'tablet' | 'liquid' | 'powder', or null if not known
-//   pack:   the photo name in src/assets/packs without .webp, or null if there is no photo
-//   group:  one of the ids in groups
+//   pack:   the photo name in src/assets/packs without .webp. With null, a photo named after
+//           the slug is used if there is one
+//   slug:   the page address, as in /products/SLUG. Never change it once the site is live
+//   range:  one of the ids in ranges
+//   actives: the standard names of the ingredients, for the page title and for Google
 //   kind:   the class of medicine in a few plain words. Say what it is, never what it treats:
 //           India restricts advertising prescription medicines to the public.
 //   rx:     true when it needs a prescription (Schedule H or H1, or Rx printed on the pack)
 //   onPack: words printed on the pack, such as the route or the pack size
 //   warning: a warning the law requires with the product
 //   framed: true when the photo is a flat label or has its own background (not a cut-out)
-export const productList = [
+const products = [
   {
     id: 1,
+    slug: 'vexezone-1-5-injection',
     name: "VEXEZONE 1.5 injection",
     composition: "Cefaperozone 1000 Mg + Sulbactum 500 Mg",
-    group: 'antibiotic',
+    range: 'anti-infectives',
+    actives: ['Cefoperazone', 'Sulbactam'],
     kind: 'Third-generation cephalosporin with a beta-lactamase inhibitor',
     rx: true,
     onPack: 'For I.M. / I.V. use. 1.5 g',
@@ -82,9 +115,11 @@ export const productList = [
   },
   {
     id: 2,
+    slug: 'merovex-1-5-injection',
     name: "MEROVEX 1.5 injection",
     composition: "Meropenem 1000 Mg + Sulbactum 500 Mg",
-    group: 'antibiotic',
+    range: 'anti-infectives',
+    actives: ['Meropenem', 'Sulbactam'],
     kind: 'Carbapenem antibiotic with a beta-lactamase inhibitor',
     rx: true,
     onPack: 'For I.V. use only. 1.5 GM',
@@ -93,9 +128,11 @@ export const productList = [
   },
   {
     id: 3,
+    slug: 'nervex-capsules',
     name: "NERVEX  Sofgel Cap",
     composition: "Methyalcobalamin 1500 Mcg + ALA 100 Mg + Folic Acid 1.5 Mg + Pyridoxine 3 Mg",
-    group: 'nutrition',
+    range: 'vitamins-and-nutrition',
+    actives: ['Methylcobalamin', 'Alpha lipoic acid', 'Folic acid', 'Pyridoxine'],
     kind: 'B vitamins with alpha lipoic acid',
     rx: true,
     onPack: '10 x 10 softgel capsules',
@@ -104,9 +141,11 @@ export const productList = [
   },
   {
     id: 4,
+    slug: 'nervex-2-5-injection',
     name: "NERVEX 2.5 injection",
     composition: "Methyalcobalamin 2500 Mcg + Pyridoxine 100 Mg + Niacinamide 100 Mg",
-    group: 'nutrition',
+    range: 'vitamins-and-nutrition',
+    actives: ['Methylcobalamin', 'Pyridoxine', 'Niacinamide'],
     kind: 'Vitamins B12, B6 and B3',
     rx: true,
     onPack: 'For I.M. / I.V. use only. 5 x 2 ml',
@@ -115,9 +154,11 @@ export const productList = [
   },
   {
     id: 5,
+    slug: 'tazovex-4-5-injection',
     name: "TAZOVEX 4.5 injection",
     composition: "Piperacillin 4000 Mg + Tazobactum 500 Mg",
-    group: 'antibiotic',
+    range: 'anti-infectives',
+    actives: ['Piperacillin', 'Tazobactam'],
     kind: 'Penicillin antibiotic with a beta-lactamase inhibitor',
     rx: true,
     onPack: 'For I.V. use only. 4.5 GM',
@@ -126,9 +167,11 @@ export const productList = [
   },
   {
     id: 6,
+    slug: 'rabivex-ls-capsules',
     name: "RABIVEX LS Cap",
     composition: "Rabeprazole 20 Mg + Levosulpiride 75 Mg SR",
-    group: 'ppi',
+    range: 'gastroenterology',
+    actives: ['Rabeprazole', 'Levosulpiride'],
     kind: 'Proton pump inhibitor with levosulpiride',
     rx: true,
     onPack: '10 x 10 capsules',
@@ -137,9 +180,11 @@ export const productList = [
   },
   {
     id: 7,
+    slug: 'rabivex-d-capsules',
     name: "RABIVEX D Cap",
     composition: "Rabeprazole 20 Mg + Domperidone 30 Mg",
-    group: 'ppi',
+    range: 'gastroenterology',
+    actives: ['Rabeprazole', 'Domperidone'],
     kind: 'Proton pump inhibitor with domperidone',
     rx: true,
     onPack: '10 x 10 capsules',
@@ -148,9 +193,11 @@ export const productList = [
   },
   {
     id: 8,
+    slug: 'vex-q10-capsules',
     name: "VEX - Q10 Cap",
     composition: "Co Enzyme Q10, 100 Mg + Omega 3 Fatty Acid 150 Mg + Lycopene+ L Carnitine + A to Z Multivitamins + Antioxidants",
-    group: 'nutrition',
+    range: 'vitamins-and-nutrition',
+    actives: ['Coenzyme Q10', 'Omega 3 fatty acids', 'Lycopene', 'L-carnitine', 'Multivitamins'],
     kind: 'Coenzyme Q10 with vitamins and omega 3',
     rx: false,
     onPack: '10 x 10 capsules',
@@ -159,9 +206,11 @@ export const productList = [
   },
   {
     id: 9,
+    slug: 'calivex-d3-tablets',
     name: "CALIVEX D3 Tablets",
     composition: "Calcium Citrate 1000 Mg +  Magnesium 100 Mg + Vitamin D3 200IU + Zinic 4 Mg",
-    group: 'nutrition',
+    range: 'vitamins-and-nutrition',
+    actives: ['Calcium citrate', 'Magnesium', 'Vitamin D3', 'Zinc'],
     kind: 'Calcium with vitamin D3 and minerals',
     rx: true,
     onPack: '10 x 10 tablets',
@@ -170,9 +219,11 @@ export const productList = [
   },
   {
     id: 10,
+    slug: 'vexotus-syrup',
     name: "VEXOTUS SYP 100 ML & 60 ML",
     composition: "Each 5 ML Dextramethorphan 10 Mg + Phenylephrine 5 Mg + CPM 2 Mg",
-    group: 'cough',
+    range: 'respiratory-and-allergy',
+    actives: ['Dextromethorphan', 'Phenylephrine', 'Chlorpheniramine'],
     kind: 'Cough suppressant, decongestant and antihistamine',
     rx: false,
     onPack: '60 ml',
@@ -182,9 +233,11 @@ export const productList = [
   },
   {
     id: 11,
+    slug: 'vexofit-drops',
     name: "VEXOFIT Drops 30 ML",
     composition: "Multivitamins+ Antioxidants With DHA & Zinc",
-    group: 'nutrition',
+    range: 'vitamins-and-nutrition',
+    actives: ['Multivitamins', 'Antioxidants', 'DHA', 'Zinc'],
     kind: 'Multivitamin and mineral drops',
     rx: false,
     onPack: '30 ml. Mango flavour. With DHA and zinc',
@@ -193,9 +246,11 @@ export const productList = [
   },
   {
     id: 12,
+    slug: 'vexepenem-1gm-injection',
     name: "VEXEPENEM 1GM",
     composition: "Meropenem 1000 Mg",
-    group: 'antibiotic',
+    range: 'anti-infectives',
+    actives: ['Meropenem'],
     kind: 'Carbapenem antibiotic',
     rx: true,
     onPack: 'For I.V. use only. Single dose vial. 1 GM',
@@ -204,9 +259,11 @@ export const productList = [
   },
   {
     id: 13,
+    slug: 'vex-gold-capsules',
     name: "VEX- GOLD Cap",
     composition: "Omega 3 Fatty Acid + A to Z Multivitamins +  Antioxidants",
-    group: 'nutrition',
+    range: 'vitamins-and-nutrition',
+    actives: ['Omega 3 fatty acids', 'Multivitamins', 'Antioxidants'],
     kind: 'Multivitamin with omega 3',
     rx: false,
     onPack: '10 x 10 capsules',
@@ -215,9 +272,11 @@ export const productList = [
   },
   {
     id: 14,
+    slug: 'vexetaz-4-5-injection',
     name: "VEXETAZ 4.5 injection",
     composition: "Piperacillin 4000 Mg + Tazobactum 500 Mg",
-    group: 'antibiotic',
+    range: 'anti-infectives',
+    actives: ['Piperacillin', 'Tazobactam'],
     kind: 'Penicillin antibiotic with a beta-lactamase inhibitor',
     rx: true,
     onPack: 'For I.V. use only. 4.5 GM',
@@ -226,9 +285,11 @@ export const productList = [
   },
   {
     id: 15,
+    slug: 'vex-cof-syrup',
     name: "VEX- COF Syrup 100 ML & 60 ML",
     composition: "Each 5 ML, Terbutaline 1.25 Mg + Ambroxol Hydrochloride 15 Mg + Guaphenesine 50 Mg + Menthol 1 Mg",
-    group: 'cough',
+    range: 'respiratory-and-allergy',
+    actives: ['Terbutaline', 'Ambroxol', 'Guaiphenesin', 'Menthol'],
     kind: 'Bronchodilator, mucolytic and expectorant',
     rx: true,
     onPack: '100 ml',
@@ -237,9 +298,11 @@ export const productList = [
   },
   {
     id: 16,
+    slug: 'vexofit-syrup',
     name: "VEXOFIT Syrup  200 ML  & 100 ML",
     composition: "Multivitamins+ Antioxidants with DHA",
-    group: 'nutrition',
+    range: 'vitamins-and-nutrition',
+    actives: ['Multivitamins', 'Antioxidants', 'DHA'],
     kind: 'Multivitamin syrup',
     rx: false,
     onPack: '100 ml. Health supplement',
@@ -248,9 +311,11 @@ export const productList = [
   },
   {
     id: 17,
+    slug: 'butacef-1gm-injection',
     name: "BUTACEF 1 GM injection",
     composition: "Ceftriaxone Sodium 1 GM",
-    group: 'antibiotic',
+    range: 'anti-infectives',
+    actives: ['Ceftriaxone'],
     kind: 'Third-generation cephalosporin antibiotic',
     rx: true,
     onPack: 'For I.V. / I.M. use only. 1 GM',
@@ -259,9 +324,11 @@ export const productList = [
   },
   {
     id: 29,
+    slug: 'vexogut-sachet',
     name: "VEXOGUT",
     composition: "Bourlardii 250 mg",
-    group: 'nutrition',
+    range: 'gastroenterology',
+    actives: ['Saccharomyces boulardii'],
     kind: 'Probiotic yeast',
     rx: false,
     onPack: '10 x 1 gm sachets. Lemon flavour',
@@ -271,9 +338,11 @@ export const productList = [
   },
   {
     id: 30,
+    slug: 'calivex-plus-capsules',
     name: "CALIVEX PLUS",
     composition: "Calcitrol + Calcium Citrate Malate + Methylcobalamin + Vitamin K2-7",
-    group: 'nutrition',
+    range: 'vitamins-and-nutrition',
+    actives: ['Calcitriol', 'Calcium citrate malate', 'Methylcobalamin', 'Vitamin K2-7'],
     kind: 'Calcium with vitamins',
     rx: false,
     onPack: '10 x 10 softgel capsules',
@@ -283,9 +352,11 @@ export const productList = [
   },
   {
     id: 31,
+    slug: 'rifavax-400-tablets',
     name: "RIFAVAX 400",
     composition: "",
-    group: 'antibiotic',
+    range: 'anti-infectives',
+    actives: ['Rifaximin'],
     kind: 'Rifamycin antibiotic',
     rx: true,
     onPack: 'Rifaximin Tablets 400mg. 10 x 1 x 10 tablets',
@@ -295,9 +366,11 @@ export const productList = [
   },
   {
     id: 32,
+    slug: 'farovax-300-tablets',
     name: "FAROVAX 300",
     composition: "Faropenem Sodium Tablets 300mg",
-    group: 'antibiotic',
+    range: 'anti-infectives',
+    actives: ['Faropenem'],
     kind: 'Penem antibiotic',
     rx: true,
     onPack: 'Faropenem Sodium Tablets 300mg (ER)',
@@ -307,9 +380,11 @@ export const productList = [
   },
   {
     id: 18,
+    slug: 'cypovex-syrup',
     name: "CYPOVEX Syrup 200 ML",
     composition: "Cyproheptadine, tricholine citrate and sorbitol",
-    group: 'antihistamine',
+    range: 'respiratory-and-allergy',
+    actives: ['Cyproheptadine', 'Tricholine citrate', 'Sorbitol'],
     kind: 'Antihistamine with tricholine citrate',
     rx: false,
     form: 'liquid',
@@ -317,9 +392,11 @@ export const productList = [
   },
   {
     id: 19,
+    slug: 'gabavex-nt-400-tablets',
     name: "GABAVEX-NT 400 Tablet",
     composition: "Gabapenten 400 Mg + Nortripline 10 Mg",
-    group: 'gabapentinoid',
+    range: 'neurology-and-pain',
+    actives: ['Gabapentin', 'Nortriptyline'],
     kind: 'Gabapentinoid with nortriptyline',
     rx: true,
     form: 'tablet',
@@ -327,9 +404,11 @@ export const productList = [
   },
   {
     id: 20,
+    slug: 'aceclovex-sp',
     name: "ACECLOVEX- SP",
     composition: "Aceclofenic+ Paracetamol+ Serrotiopeptidase",
-    group: 'aceclofenac',
+    range: 'neurology-and-pain',
+    actives: ['Aceclofenac', 'Paracetamol', 'Serratiopeptidase'],
     kind: 'Anti-inflammatory with paracetamol and an enzyme',
     rx: true,
     form: null,
@@ -337,9 +416,11 @@ export const productList = [
   },
   {
     id: 21,
+    slug: 'nervex-p-capsules',
     name: "NERVEX -P Cap",
     composition: "Methyalcobalamin+ Pregabalamin",
-    group: 'gabapentinoid',
+    range: 'neurology-and-pain',
+    actives: ['Methylcobalamin', 'Pregabalin'],
     kind: 'Gabapentinoid with vitamin B12',
     rx: true,
     form: 'capsule',
@@ -347,9 +428,11 @@ export const productList = [
   },
   {
     id: 22,
+    slug: 'vex-kast-tablets',
     name: "VEX-KAST Tablet",
     composition: "Fexofenedine + Montulokast",
-    group: 'antihistamine',
+    range: 'respiratory-and-allergy',
+    actives: ['Fexofenadine', 'Montelukast'],
     kind: 'Antihistamine with a leukotriene receptor antagonist',
     rx: true,
     form: 'tablet',
@@ -357,9 +440,11 @@ export const productList = [
   },
   {
     id: 23,
+    slug: 'azivex-500-tablets',
     name: "AZIVEX- 500 Tablet",
     composition: "Azithromycin 500 Mg",
-    group: 'antibiotic',
+    range: 'anti-infectives',
+    actives: ['Azithromycin'],
     kind: 'Macrolide antibiotic',
     rx: true,
     form: 'tablet',
@@ -367,9 +452,11 @@ export const productList = [
   },
   {
     id: 24,
+    slug: 'azivex-250',
     name: "AZIVEX-250 Mg",
     composition: "Azithromycin 250 Mg",
-    group: 'antibiotic',
+    range: 'anti-infectives',
+    actives: ['Azithromycin'],
     kind: 'Macrolide antibiotic',
     rx: true,
     form: null,
@@ -377,9 +464,11 @@ export const productList = [
   },
   {
     id: 25,
+    slug: 'azivex-100',
     name: "AZIVEX-100",
     composition: "Azithromycin 100 Mg",
-    group: 'antibiotic',
+    range: 'anti-infectives',
+    actives: ['Azithromycin'],
     kind: 'Macrolide antibiotic',
     rx: true,
     form: null,
@@ -387,9 +476,11 @@ export const productList = [
   },
   {
     id: 26,
+    slug: 'protivex-powder',
     name: "PROTIVEX Powder",
     composition: "High Quality Protein Powder",
-    group: 'nutrition',
+    range: 'vitamins-and-nutrition',
+    actives: ['Protein'],
     kind: 'Protein powder',
     rx: false,
     form: 'powder',
@@ -397,9 +488,11 @@ export const productList = [
   },
   {
     id: 27,
+    slug: 'esovex-d-capsules',
     name: "ESOVEX-D Cap",
     composition: "Esomeprazole + Domperidone",
-    group: 'ppi',
+    range: 'gastroenterology',
+    actives: ['Esomeprazole', 'Domperidone'],
     kind: 'Proton pump inhibitor with domperidone',
     rx: true,
     form: 'capsule',
@@ -407,9 +500,11 @@ export const productList = [
   },
   {
     id: 28,
+    slug: 'aceclovex-th-tablets',
     name: "ACECLOVEX- TH Tablet",
     composition: "Thiocolchicoside + aceclofenac + paracetamol",
-    group: 'aceclofenac',
+    range: 'neurology-and-pain',
+    actives: ['Thiocolchicoside', 'Aceclofenac', 'Paracetamol'],
     kind: 'Muscle relaxant with an anti-inflammatory and paracetamol',
     rx: true,
     form: 'tablet',
@@ -418,6 +513,10 @@ export const productList = [
 ];
 
 // Lets people find a product by the usual spelling as well as the one on the list.
+export const productList = products.map((p) =>
+  p.pack || !files[p.slug] ? p : { ...p, pack: p.slug, framed: true },
+);
+
 const otherSpellings = {
   sulbactum: 'sulbactam',
   tazobactum: 'tazobactam',
@@ -448,7 +547,7 @@ const squash = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 const index = new Map(
   productList.map((p) => {
     const words =
-      `${p.name} ${p.composition} ${p.form ?? ''} ${p.kind} ${p.onPack ?? ''}`.toLowerCase();
+      `${p.name} ${p.composition} ${p.form ?? ''} ${p.kind} ${p.onPack ?? ''} ${p.actives.join(' ')}`.toLowerCase();
     const extra = Object.keys(otherSpellings)
       .filter((k) => words.includes(k))
       .map((k) => otherSpellings[k])
@@ -457,12 +556,16 @@ const index = new Map(
   }),
 );
 
-// `filter` is 'all', a form id or a group id.
+// `filter` is 'all', a form id or a range id.
 export const findProducts = (query, filter) => {
   const parts = query.split(/\s+/).map(squash).filter(Boolean);
   return productList.filter(
     (p) =>
-      (filter === 'all' || p.form === filter || p.group === filter) &&
+      (filter === 'all' || p.form === filter || p.range === filter) &&
       parts.every((w) => index.get(p.id).includes(w)),
   );
 };
+
+export const cleanName = (product) => product.name.replace(/\s+/g, ' ').trim();
+
+export const inRange = (id) => productList.filter((p) => p.range === id);

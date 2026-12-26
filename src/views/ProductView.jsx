@@ -1,0 +1,69 @@
+import Card from '../components/Card';
+import CopyEmail from '../components/CopyEmail';
+import Crumbs from '../components/Crumbs';
+import Tile from '../components/Tile';
+import { cleanName, EMAIL, forms, inRange, productList, ranges } from '../constants';
+
+export default function ProductView({ id }) {
+  const p = productList.find((x) => x.id === id);
+  const name = cleanName(p);
+  const range = ranges.find((r) => r.id === p.range);
+  const form = forms.find((f) => f.id === p.form)?.one;
+  const others = inRange(p.range).filter((x) => x !== p);
+  // Starts after this product, so that every product gets linked from somewhere.
+  const at = inRange(p.range).indexOf(p);
+  const related = [...others.slice(at), ...others.slice(0, at)].slice(0, 4);
+
+  const facts = [
+    ['Active ingredients', p.actives.join(', ')],
+    ['Composition', p.composition],
+    ['Form', form],
+    ['On the pack', p.onPack],
+    ['Supply', p.rx && 'Sold only on a doctor’s prescription'],
+    ['Company', 'Vexella Pharmaceuticals Pvt Ltd, Mumbai'],
+  ].filter(([, value]) => value);
+
+  return (
+    <article className="wrap page">
+      <Crumbs steps={[[range.label, `/range/${range.id}`]]} here={name} />
+      <div className="product">
+        <Tile product={p} sizes="(min-width: 900px) 560px, 92vw" eager />
+        <div>
+          <h1>{name}</h1>
+          <p className="lead">{p.kind}</p>
+          {p.warning && <p className="warning">{p.warning}</p>}
+          <dl className="facts">
+            {facts.map(([label, value]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="actions">
+            <a
+              className="button"
+              href={`mailto:${EMAIL}?subject=${encodeURIComponent(`Enquiry: ${name}`)}`}
+            >
+              Enquire about this product
+            </a>
+            <CopyEmail />
+          </div>
+          <p className="note">
+            Write to {EMAIL} with the strength and the quantity you need. For questions about taking
+            this product, ask your doctor or pharmacist.
+          </p>
+        </div>
+      </div>
+
+      <section className="related" aria-labelledby="related">
+        <h2 id="related">More in {range.label.toLowerCase()}</h2>
+        <ul className="cards">
+          {related.map((x) => (
+            <Card key={x.id} product={x} />
+          ))}
+        </ul>
+      </section>
+    </article>
+  );
+}
