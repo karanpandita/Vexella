@@ -100,7 +100,7 @@ export const home = {
   path: '/',
   view: 'home',
   title: `${COMPANY} | Prescription medicines and nutrition products`,
-  description: `${COMPANY} is a pharmaceutical company in Mumbai with an office in Jammu. Browse ${productList.length} injections, capsules, tablets and syrups with their compositions.`,
+  description: `${COMPANY} supplies prescription medicines and nutrition products. Search ${productList.length} injections, capsules, tablets and syrups by name or ingredient, with their compositions.`,
   data: [
     organization,
     {

@@ -41,14 +41,13 @@ export default function Footer() {
               {EMAIL}
             </a>
           </p>
-          <p>Borivali West, Mumbai 400103</p>
-          <p>Talab Tillo, Jammu 180002</p>
         </div>
       </div>
       <div className="wrap footer-small">
         <p>
-          The information on this site describes our products. It is not medical advice. Use a
-          prescription medicine only as your doctor tells you.
+          The information on this site describes our products. It is not medical advice. Ask your
+          doctor or pharmacist before you start, stop or change a medicine, and tell them about any
+          side effect. You can also report a side effect to the Pharmacovigilance Programme of India.
         </p>
         <p>© Vexella Pharmaceuticals Pvt Ltd. All rights reserved.</p>
       </div>

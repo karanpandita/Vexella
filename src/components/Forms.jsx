@@ -1,8 +1,7 @@
 import { useRef, useState } from 'react';
 import Pack from './Pack';
-import { cleanName, forms, productList } from '../constants';
+import { forms, productList } from '../constants';
 import { gsap, ScrollTrigger, useMotion } from '../lib/gsap';
-import { href } from '../lib/href';
 
 export default function Forms({ onShow }) {
   const [active, setActive] = useState(0);
@@ -16,6 +15,7 @@ export default function Forms({ onShow }) {
     const last = panels.length - 1;
     gsap.set(panels.slice(1), { autoAlpha: 0 });
 
+    // The soft light behind the packs grows and drifts for the whole scene.
     // One unit of the timeline is one form.
     const tl = gsap.timeline({ defaults: { ease: 'none' } });
     panels.forEach((panel, i) => {
@@ -42,6 +42,7 @@ export default function Forms({ onShow }) {
       }
     });
     tl.to({}, { duration: 0.4 }, last + 0.45);
+    tl.fromTo(q('.glow'), { scale: 0.86, rotation: 0 }, { scale: 1.12, rotation: 70, duration: tl.duration() }, 0);
 
     trigger.current = ScrollTrigger.create({
       trigger: section,
@@ -72,6 +73,7 @@ export default function Forms({ onShow }) {
           Products by form
         </h2>
 
+        <span className="glow" aria-hidden="true" />
         <div
           className="forms-nav"
           role="group"
@@ -96,15 +98,8 @@ export default function Forms({ onShow }) {
                 <div className="panel-text">
                   <h3>{f.label}</h3>
                   <p className="panel-intro">{f.intro}</p>
-                  <ul className="panel-list">
-                    {items.map((p) => (
-                      <li key={p.id}>
-                        <a href={href(`/products/${p.slug}`)}>{cleanName(p)}</a>
-                      </li>
-                    ))}
-                  </ul>
                   <button type="button" className="button" onClick={() => onShow(f.id)}>
-                    See these {items.length} products
+                    View {items.length} products
                   </button>
                 </div>
                 <ul className="cluster" data-count={f.packs.length} aria-hidden="true">

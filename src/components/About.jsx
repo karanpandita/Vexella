@@ -1,57 +1,64 @@
-import { inRange, ranges } from '../constants';
+import logo from '../assets/logo-full.webp';
+import { productList, ranges } from '../constants';
 import { gsap, useMotion } from '../lib/gsap';
 import { href } from '../lib/href';
+
+const text =
+  'Vexella Pharmaceuticals supplies prescription medicines and nutrition products to doctors, chemists and distributors.';
 
 export default function About() {
   const ref = useMotion((section) => {
     const q = gsap.utils.selector(section);
-    gsap.from(q('.about-text > *'), {
-      y: 48,
+    // The words darken one by one as the paragraph moves up the screen.
+    gsap.fromTo(
+      q('.word'),
+      { opacity: 0.18 },
+      {
+        opacity: 1,
+        stagger: 0.1,
+        ease: 'none',
+        scrollTrigger: { trigger: q('.words')[0], start: 'top 84%', end: 'bottom 50%', scrub: 0.4 },
+      },
+    );
+    gsap.from(q('.about-list li'), {
+      y: 24,
       opacity: 0,
-      duration: 0.8,
-      stagger: 0.1,
+      duration: 0.6,
+      stagger: 0.07,
       ease: 'power3.out',
-      scrollTrigger: { trigger: section, start: 'top 65%', once: true },
+      scrollTrigger: { trigger: q('.about-list')[0], start: 'top 90%', once: true },
     });
-
-    // Each line lights up and slides in as it nears the middle of the screen.
-    q('.range li').forEach((line) => {
-      gsap.fromTo(
-        line,
-        { opacity: 0.4, x: 0 },
-        {
-          opacity: 1,
-          x: 24,
-          ease: 'none',
-          scrollTrigger: { trigger: line, start: 'top 84%', end: 'top 54%', scrub: 0.3 },
-        },
-      );
-    });
+    gsap.fromTo(
+      q('.about-logo img'),
+      { scale: 0.82 },
+      {
+        scale: 1,
+        ease: 'none',
+        scrollTrigger: { trigger: section, start: 'top bottom', end: 'center center', scrub: 0.5 },
+      },
+    );
   });
 
   return (
     <section id="about" className="about" ref={ref}>
       <div className="wrap about-grid">
+        <div className="about-logo">
+          <img src={logo} alt="" width="544" height="403" loading="lazy" />
+        </div>
         <div className="about-text">
           <h2>About Vexella Pharmaceuticals</h2>
-          <p>
-            Vexella Pharmaceuticals Pvt Ltd is a private limited company based in Borivali West,
-            Mumbai, with an administrative office in Jammu.
+          <p className="words">
+            {text.split(' ').map((w, i) => (
+              <span className="word" key={i}>
+                {w}{' '}
+              </span>
+            ))}
           </p>
-          <p>
-            Our products are prescription medicines and nutrition products in five areas, supplied as
-            injections, capsules, tablets, syrups, drops, sachets and powder.
-          </p>
-        </div>
-        <div>
-          <h3 id="range-title">Our range</h3>
-          <ul className="range" aria-labelledby="range-title">
+          <h3>{productList.length} products in {ranges.length} medical areas</h3>
+          <ul className="about-list">
             {ranges.map((r) => (
               <li key={r.id}>
-                <a href={href(`/range/${r.id}`)}>
-                  <span className="range-name">{r.label}</span>
-                  <span>{inRange(r.id).length} products</span>
-                </a>
+                <a href={href(`/range/${r.id}`)}>{r.label}</a>
               </li>
             ))}
           </ul>

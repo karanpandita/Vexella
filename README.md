@@ -18,7 +18,7 @@ The build writes one ready-made HTML file for every page, with its own title, de
 
 Put one picture in `src/assets/packs`, named after the product's page address. For the page `/products/azivex-500-tablets` that is `azivex-500-tablets.png` (webp and jpg work too). Nothing else to change. About 1000 px on the long side is enough, and a plain white or transparent background looks best.
 
-To show a pack in the moving shelf at the top, add it to `lineup` in `src/components/Hero.jsx`. For the scroll scenes, add it to `packs` in `forms` in `src/constants/index.js`, and give it a width beside the others in `src/index.css`.
+To show a pack in the moving shelf at the top, add it to `lineup` in `src/components/Hero.jsx`.
 
 ## Add or change a product
 

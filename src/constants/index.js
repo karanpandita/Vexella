@@ -18,42 +18,31 @@ export const packSrcSet = (pack) =>
 export const EMAIL = 'info@vexellapharmaceuticals.com';
 
 // The order here is the order on the page.
-// `packs` are the photos shown for that form in the scroll scene, left to right.
 export const forms = [
   {
     id: 'injection',
     label: 'Injections',
     one: 'Injection',
-    intro: 'Antibiotics and a B-vitamin injection, for I.V. or I.M. use as the pack states.',
-    packs: ['MEROVEX', 'VEXEZONE', 'NERVEX25'],
   },
   {
     id: 'capsule',
     label: 'Capsules',
     one: 'Capsule',
-    intro: 'Rabeprazole and esomeprazole combinations, B vitamins, calcium, and multivitamins with omega 3.',
-    packs: ['RABIVEXD', 'NERVEX', 'VEXQ'],
   },
   {
     id: 'tablet',
     label: 'Tablets',
     one: 'Tablet',
-    intro: 'Antibiotics, calcium with vitamin D3, and combination tablets.',
-    packs: ['CALIVEX', 'RIFAVAX'],
   },
   {
     id: 'liquid',
     label: 'Syrups and drops',
     one: 'Oral liquid',
-    intro: 'Cough syrups, multivitamin syrup and drops, and an antihistamine syrup.',
-    packs: ['VEXCOF', 'VEXOFITS', 'VEXOTUS', 'VEXOFIT'],
   },
   {
     id: 'powder',
     label: 'Sachets and powder',
     one: 'Powder',
-    intro: 'A probiotic sachet and a protein powder.',
-    packs: ['VEXOGUT'],
   },
 ];
 

@@ -43,51 +43,45 @@ export default function Contact() {
 
   return (
     <section id="contact" className="contact" ref={ref}>
-      <svg
-        className="contact-ribbon"
-        viewBox="0 0 1440 700"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <path
-          d="M700 -60C900 60 1240 40 1290 210C1340 390 1030 420 1010 270C990 120 1260 110 1520 330"
-          fill="none"
-          stroke="#f6a02c"
-        />
-      </svg>
       <div className="wrap">
-        <h2>Contact us</h2>
-        <p className="contact-lead">
-          For product and trade enquiries, write with the product name, the strength and the
-          quantity you need. Chemists and distributors, please add your city.
-        </p>
-        <a className="email" href={`mailto:${EMAIL}`}>
-          {user}
-          <wbr />@{domain}
-        </a>
-        <CopyEmail />
-        <div className="places">
-          {places.map((p) => (
-            <address key={p.label} className="place">
-              <h3>{p.label}</h3>
-              <p>
-                {p.lines[0]}
-                <br />
-                {p.lines[1]}
-              </p>
-              <a href={p.map} target="_blank" rel="noreferrer">
-                Open in Maps
-              </a>
-            </address>
-          ))}
-        </div>
-        <div className="care">
-          <h3>For patients</h3>
-          <p>
-            Ask your doctor or pharmacist before you start, stop or change a medicine, and tell them
-            about any side effect. You can also report a side effect to the Pharmacovigilance
-            Programme of India.
+        <div className="contact-panel">
+          <svg
+            className="contact-ribbon"
+            viewBox="0 0 1440 700"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M700 -60C900 60 1240 40 1290 210C1340 390 1030 420 1010 270C990 120 1260 110 1520 330"
+              fill="none"
+              stroke="#f6a02c"
+            />
+          </svg>
+          <h2>Contact us</h2>
+          <p className="contact-lead">
+            For product and trade enquiries, write with the product name, the strength and the
+            quantity you need. Chemists and distributors, please add your city.
           </p>
+          <a className="email" href={`mailto:${EMAIL}`}>
+            {user}
+            <wbr />@{domain}
+          </a>
+          <CopyEmail />
+          <div className="places">
+            {places.map((p) => (
+              <address key={p.label} className="place">
+                <h3>{p.label}</h3>
+                <p>
+                  {p.lines[0]}
+                  <br />
+                  {p.lines[1]}
+                </p>
+                <a href={p.map} target="_blank" rel="noreferrer">
+                  Open in Maps
+                </a>
+              </address>
+            ))}
+          </div>
         </div>
       </div>
     </section>

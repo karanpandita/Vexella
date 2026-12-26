@@ -1,8 +1,11 @@
-import { useDeferredValue, useEffect, useMemo } from 'react';
+import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import Card from './Card';
 import { findProducts, forms, productList } from '../constants';
 import { gsap, ScrollTrigger, useMotion } from '../lib/gsap';
 import { href } from '../lib/href';
+
+// Without a search or a filter the page starts with this many products.
+const FIRST = 12;
 
 const filters = [{ id: 'all', label: 'All' }, ...forms];
 
@@ -10,6 +13,8 @@ export default function Catalogue({ filter, setFilter, query, setQuery }) {
   const deferred = useDeferredValue(query);
   const found = useMemo(() => findProducts(deferred, filter), [deferred, filter]);
   const filtered = filter !== 'all' || deferred.trim() !== '';
+  const [all, setAll] = useState(false);
+  const shown = filtered || all ? found : found.slice(0, FIRST);
 
   const ref = useMotion((section) => {
     const cards = section.querySelectorAll('.card');
@@ -27,12 +32,24 @@ export default function Catalogue({ filter, setFilter, query, setQuery }) {
           clearProps: 'transform,opacity',
         }),
     });
+    // Each pack rises into place as its card moves up the screen.
+    cards.forEach((card) => {
+      gsap.fromTo(
+        card.querySelector('.tile > *'),
+        { yPercent: 22 },
+        {
+          yPercent: 0,
+          ease: 'none',
+          scrollTrigger: { trigger: card, start: 'top bottom', end: 'top 45%', scrub: 0.5 },
+        },
+      );
+    });
   });
 
   // Filtering changes the page height, so the sections below need new positions,
   // and a card that has not scrolled into view yet must not stay hidden.
   useEffect(() => {
-    if (filtered) {
+    if (filtered || all) {
       const cards = ref.current.querySelectorAll('.card');
       if (cards.length) {
         gsap.killTweensOf(cards);
@@ -40,7 +57,7 @@ export default function Catalogue({ filter, setFilter, query, setQuery }) {
       }
     }
     ScrollTrigger.refresh();
-  }, [found, filtered, ref]);
+  }, [found, filtered, all, ref]);
 
   const clear = () => {
     setQuery('');
@@ -64,14 +81,6 @@ export default function Catalogue({ filter, setFilter, query, setQuery }) {
           />
         </div>
       </div>
-      <div className="wrap">
-        <p className="note">
-          Medicines marked as prescription are sold only on a doctor’s prescription. If a product
-          has no mark, go by its label or ask a pharmacist.{' '}
-          <a href={href('/products')}>See the full list with compositions</a>
-        </p>
-      </div>
-
       <div className="filters">
         <div className="wrap filters-row" role="group" aria-label="Filter products">
           {filters.map((f) => (
@@ -89,11 +98,11 @@ export default function Catalogue({ filter, setFilter, query, setQuery }) {
 
       <div className="wrap">
         <p className="sr-only" role="status">
-          Showing {found.length} of {productList.length} products
+          Showing {shown.length} of {productList.length} products
         </p>
         {found.length > 0 ? (
           <ul className="cards">
-            {found.map((p) => (
+            {shown.map((p) => (
               <Card key={p.id} product={p} />
             ))}
           </ul>
@@ -107,6 +116,18 @@ export default function Catalogue({ filter, setFilter, query, setQuery }) {
             </button>
           </div>
         )}
+        {shown.length < found.length && (
+          <p className="more">
+            <button type="button" className="button button-line" onClick={() => setAll(true)}>
+              Show all {found.length} products
+            </button>
+          </p>
+        )}
+        <p className="note">
+          Medicines marked as prescription are sold only on a doctor’s prescription. If a product
+          has no mark, go by its label or ask a pharmacist.{' '}
+          <a href={href('/products')}>See the full list with compositions</a>
+        </p>
       </div>
     </section>
   );

@@ -9,10 +9,7 @@ export default function Card({ product: p }) {
         <Tile product={p} sizes="(min-width: 700px) 300px, 130px" />
         <span className="card-text">
           <span className="card-name">{cleanName(p)}</span>
-          <span className="card-kind">{p.kind}</span>
-          {(p.composition || p.onPack) && (
-            <span className="card-made">{p.composition || p.onPack}</span>
-          )}
+          <span className="card-made">{p.composition || p.onPack || p.kind}</span>
           {p.rx && <span className="card-rx">Prescription medicine</span>}
           {p.warning && <span className="card-warning">{p.warning}</span>}
         </span>
