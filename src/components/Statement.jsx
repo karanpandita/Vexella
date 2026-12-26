@@ -1,7 +1,7 @@
 import { gsap, useMotion } from '../lib/gsap';
 
 const text =
-  'Vexella Pharmaceuticals combines innovative research with ethical practices to develop effective, accessible medications. Our commitment to honest science and patient care drives us to create treatments that truly improve lives.';
+  'We supply prescription medicines and nutrition products from Mumbai and Jammu. This site shows what each one contains, so a doctor, chemist or distributor can check it in a few seconds.';
 
 export default function Statement() {
   // The words darken one by one as the paragraph moves up the screen.

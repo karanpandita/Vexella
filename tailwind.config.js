@@ -11,7 +11,8 @@ export default {
         red: '#c8232c',
       },
       fontFamily: {
-        sans: ['"Anek Latin"', 'system-ui', 'sans-serif'],
+        sans: ['"Atkinson Hyperlegible Next"', 'system-ui', 'sans-serif'],
+        serif: ['Newsreader', 'Georgia', 'serif'],
       },
     },
   },

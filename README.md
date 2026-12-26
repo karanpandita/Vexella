@@ -12,7 +12,9 @@ npm run build    # make the live version in dist/
 
 ## Add or change a product
 
-Edit `productList` in `src/constants/index.js`. Copy a block, give it a new `id`, and set its `form`.
+Edit `productList` in `src/constants/index.js`. Copy a block, give it a new `id`, and set its `form`, `group` and `kind`.
+
+Write `kind` as the class of medicine, never as what it treats. India's Drugs Rules restrict advertising prescription medicines to the public, so the site states facts and makes no health claims.
 
 For a pack photo, put two files in `src/assets/packs`:
 
@@ -24,5 +26,6 @@ Then set `pack: 'NAME'`. A cut-out with a transparent background looks best. If 
 ## Where things are
 
 - `src/components`: one file for each part of the page
-- `src/index.css`: colours, type and layout (the colours are at the top)
+- `src/index.css`: colours, type and layout (the fonts and colours are at the top)
+- `src/assets/fonts`: Newsreader for headings, Atkinson Hyperlegible Next for everything else. Both are free to use (SIL Open Font License).
 - `src/lib/gsap.js`: the shared animation setup. Animations are off for people who ask for reduced motion.

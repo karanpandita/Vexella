@@ -12,7 +12,7 @@ const ground = {
 };
 const isDark = (id) => (id === 'injection' || id === 'liquid' ? true : undefined);
 
-export default function Forms({ onShowForm }) {
+export default function Forms({ onShow }) {
   const [active, setActive] = useState(0);
   const trigger = useRef(null);
 
@@ -114,12 +114,13 @@ export default function Forms({ onShowForm }) {
               <div className="wrap panel-grid">
                 <div className="panel-text">
                   <h3>{f.label}</h3>
+                  <p className="panel-intro">{f.intro}</p>
                   <ul className="panel-list">
                     {items.map((p) => (
                       <li key={p.id}>{p.name}</li>
                     ))}
                   </ul>
-                  <button type="button" className="button" onClick={() => onShowForm(f.id)}>
+                  <button type="button" className="button" onClick={() => onShow(f.id)}>
                     See these {items.length} products
                   </button>
                 </div>

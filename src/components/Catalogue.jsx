@@ -1,16 +1,19 @@
 import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import ProductDialog from './ProductDialog';
 import Tile from './Tile';
-import { findProducts, forms, productList } from '../constants';
+import { findProducts, forms, groups, productList } from '../constants';
 import { gsap, ScrollTrigger, useMotion } from '../lib/gsap';
 
-const filters = [{ id: 'all', label: 'All' }, ...forms];
+const byForm = [{ id: 'all', label: 'All' }, ...forms];
 
-export default function Catalogue({ form, setForm, query, setQuery }) {
+export default function Catalogue({ filter, setFilter, query, setQuery }) {
   const [open, setOpen] = useState(null);
   const deferred = useDeferredValue(query);
-  const found = useMemo(() => findProducts(deferred, form), [deferred, form]);
-  const filtered = form !== 'all' || deferred.trim() !== '';
+  const found = useMemo(() => findProducts(deferred, filter), [deferred, filter]);
+  // A group picked in the About section shows as one more button in the row.
+  const group = groups.find((g) => g.id === filter);
+  const filters = group ? [group, ...byForm] : byForm;
+  const filtered = filter !== 'all' || deferred.trim() !== '';
 
   const ref = useMotion((section) => {
     const cards = section.querySelectorAll('.card');
@@ -45,7 +48,7 @@ export default function Catalogue({ form, setForm, query, setQuery }) {
 
   const clear = () => {
     setQuery('');
-    setForm('all');
+    setFilter('all');
   };
 
   return (
@@ -65,15 +68,21 @@ export default function Catalogue({ form, setForm, query, setQuery }) {
           />
         </div>
       </div>
+      <div className="wrap">
+        <p className="catalogue-note">
+          Medicines marked as prescription are sold only on a doctor’s prescription. If a product
+          has no mark, go by its label or ask a pharmacist.
+        </p>
+      </div>
 
       <div className="filters">
-        <div className="wrap filters-row" role="group" aria-label="Filter by form">
+        <div className="wrap filters-row" role="group" aria-label="Filter products">
           {filters.map((f) => (
             <button
               type="button"
               key={f.id}
-              aria-pressed={form === f.id}
-              onClick={() => setForm(f.id)}
+              aria-pressed={filter === f.id}
+              onClick={() => setFilter(f.id)}
             >
               {f.label} <span>{findProducts('', f.id).length}</span>
             </button>
@@ -93,7 +102,12 @@ export default function Catalogue({ form, setForm, query, setQuery }) {
                   <Tile product={p} sizes="(min-width: 700px) 300px, 130px" />
                   <span className="card-text">
                     <span className="card-name">{p.name}</span>
-                    {p.composition && <span className="card-made">{p.composition}</span>}
+                    <span className="card-kind">{p.kind}</span>
+                    {(p.composition || p.onPack) && (
+                      <span className="card-made">{p.composition || p.onPack}</span>
+                    )}
+                    {p.rx && <span className="card-rx">Prescription medicine</span>}
+                    {p.warning && <span className="card-warning">{p.warning}</span>}
                   </span>
                 </button>
               </li>
@@ -102,7 +116,7 @@ export default function Catalogue({ form, setForm, query, setQuery }) {
         ) : (
           <div className="empty">
             <p>
-              Nothing matches “{deferred.trim()}”{form !== 'all' && ' in this form'}.
+              Nothing matches “{deferred.trim()}”{filter !== 'all' && ` in ${filters.find((f) => f.id === filter).label.toLowerCase()}`}.
             </p>
             <button type="button" className="button" onClick={clear}>
               Show all {productList.length} products

@@ -10,7 +10,7 @@ import Footer from './components/Footer';
 import { useRefreshOnLoad } from './lib/gsap';
 
 export default function App() {
-  const [form, setForm] = useState('all');
+  const [filter, setFilter] = useState('all');
   const [query, setQuery] = useState('');
   const [jumps, setJumps] = useState(0);
   useRefreshOnLoad();
@@ -20,15 +20,15 @@ export default function App() {
     if (jumps > 0) document.getElementById('product').scrollIntoView();
   }, [jumps]);
 
-  const showForm = (id) => {
-    setForm(id);
+  const show = (id) => {
+    setFilter(id);
     setQuery('');
     setJumps((n) => n + 1);
   };
 
   // From far down the list, a new filter starts again at the top of it.
   const filterBy = (id) => {
-    setForm(id);
+    setFilter(id);
     const top = document.getElementById('product').getBoundingClientRect().top;
     if (top < 0) setJumps((n) => n + 1);
   };
@@ -42,9 +42,9 @@ export default function App() {
       <main>
         <Hero />
         <Statement />
-        <Forms onShowForm={showForm} />
-        <Catalogue form={form} setForm={filterBy} query={query} setQuery={setQuery} />
-        <About />
+        <Forms onShow={show} />
+        <Catalogue filter={filter} setFilter={filterBy} query={query} setQuery={setQuery} />
+        <About onShow={show} />
         <Contact />
       </main>
       <Footer />

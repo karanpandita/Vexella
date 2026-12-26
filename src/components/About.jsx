@@ -1,16 +1,9 @@
+import { findProducts, groups } from '../constants';
 import { gsap, useMotion } from '../lib/gsap';
 
-const range = [
-  'Nutritional supplements and vitamins',
-  'Iron compounds',
-  'Enzymes',
-  'Haemostatics',
-  'Anti-allergens',
-  'Anti-virals',
-  'Muscle relaxants',
-];
+const range = groups.map((g) => ({ ...g, count: findProducts('', g.id).length }));
 
-export default function About() {
+export default function About({ onShow }) {
   const ref = useMotion((section) => {
     const q = gsap.utils.selector(section);
     gsap.from(q('.about-text > *'), {
@@ -41,24 +34,27 @@ export default function About() {
     <section id="about" className="about" ref={ref}>
       <div className="wrap about-grid">
         <div className="about-text">
-          <h2>About us</h2>
+          <h2>About Vexella</h2>
           <p>
-            Vexella Pharmaceuticals Pvt Ltd is a private limited company in general medicines,
-            pharmaceutical medicines and medical tablets. Our tablets have an exact composition of
-            active ingredients that ensures a high level of effectiveness and purity. These
-            medicines are highly recommended and prescribed by doctors for treating various
-            ailments.
+            Vexella Pharmaceuticals Pvt Ltd is a private limited company in Borivali West, Mumbai,
+            with an administrative office in Jammu.
           </p>
           <p>
-            Our medicines conform to international standards of quality and are sourced from
-            carefully selected vendors.
+            Our list runs from antibiotic injections to multivitamin drops. We show what each
+            product contains, and we answer questions about any of them by email.
           </p>
         </div>
         <div>
-          <h3 id="range-title">Our medicines include</h3>
+          <h3 id="range-title">What we supply</h3>
           <ul className="range" aria-labelledby="range-title">
             {range.map((r) => (
-              <li key={r}>{r}</li>
+              <li key={r.id}>
+                <button type="button" onClick={() => onShow(r.id)}>
+                  {r.label}
+                  {'\u00a0'}
+                  <span>{r.count}</span>
+                </button>
+              </li>
             ))}
           </ul>
         </div>

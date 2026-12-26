@@ -53,15 +53,16 @@ export default function Hero() {
       <div className="wrap hero-copy">
         <h1>
           <span>
-            <span>Your health,</span>
+            <span>Every pack,</span>
           </span>{' '}
           <span>
-            <span>our commitment</span>
+            <span>and what’s in it</span>
           </span>
         </h1>
         <div className="hero-side">
           <p>
-            Injections, capsules, tablets, syrups, drops and sachets from Vexella Pharmaceuticals.
+            Vexella Pharmaceuticals supplies medicines and nutrition products. Look up any of them
+            here by name or ingredient.
           </p>
           <a className="button" href="#product">
             See all {productList.length} products

@@ -27,7 +27,11 @@ export default function ProductDialog({ product, onClose }) {
         <div className="dialog-body">
           <Tile product={product} sizes="(min-width: 760px) 460px, 90vw" />
           <div className="dialog-text">
-            <h3 id="dialog-name">{name}</h3>
+            <div>
+              <h3 id="dialog-name">{name}</h3>
+              <p className="dialog-kind">{product.kind}</p>
+              {product.warning && <p className="dialog-warning">{product.warning}</p>}
+            </div>
             <dl>
               {product.composition && (
                 <div>
@@ -39,6 +43,18 @@ export default function ProductDialog({ product, onClose }) {
                 <div>
                   <dt>Form</dt>
                   <dd>{form.label}</dd>
+                </div>
+              )}
+              {product.onPack && (
+                <div>
+                  <dt>On the pack</dt>
+                  <dd>{product.onPack}</dd>
+                </div>
+              )}
+              {product.rx && (
+                <div>
+                  <dt>Supply</dt>
+                  <dd>Prescription medicine</dd>
                 </div>
               )}
               <div>

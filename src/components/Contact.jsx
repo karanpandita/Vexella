@@ -4,12 +4,12 @@ import { gsap, useMotion } from '../lib/gsap';
 
 const places = [
   {
-    label: 'Address',
+    label: 'Mumbai',
     lines: ['A/401, Raj Anmol 2, L.M Road,', 'Borivali (W), Mumbai 400103'],
     map: 'https://maps.google.com/?q=Raj%20Anmol%202,%20L.M%20Road,%20Borivali%20West,%20Mumbai%20400103',
   },
   {
-    label: 'Administrative',
+    label: 'Administrative office, Jammu',
     lines: ['Plot 84/7A, Talab Tillo, Bohri,', 'Jammu 180002'],
     map: 'https://maps.google.com/?q=Talab%20Tillo,%20Bohri,%20Jammu%20180002',
   },
@@ -57,7 +57,11 @@ export default function Contact() {
         />
       </svg>
       <div className="wrap">
-        <h2>Get in touch</h2>
+        <h2>Ask about a product</h2>
+        <p className="contact-lead">
+          Write to us with the product name, the strength and the quantity you need. If you are a
+          chemist or a distributor, add your city.
+        </p>
         <a className="email" href={`mailto:${EMAIL}`}>
           {user}
           <wbr />@{domain}
@@ -77,6 +81,13 @@ export default function Contact() {
               </a>
             </address>
           ))}
+        </div>
+        <div className="care">
+          <h3>Taking one of our medicines?</h3>
+          <p>
+            Ask your doctor or pharmacist before you start, stop or change it. If you notice a side
+            effect, tell them. You can also report it to the Pharmacovigilance Programme of India.
+          </p>
         </div>
       </div>
     </section>
