@@ -40,10 +40,6 @@ export default function Hero() {
           </span>
         </h1>
         <div className="hero-side">
-          <p>
-            Vexella Pharmaceuticals is a pharmaceutical company in Mumbai, with an administrative
-            office in Jammu.
-          </p>
           <a className="button" href="#product">
             View all {productList.length} products
           </a>
