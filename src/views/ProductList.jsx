@@ -10,7 +10,7 @@ export default function ProductList() {
       <Crumbs here="Product list" />
       <h1>Product list</h1>
       <p className="lead">
-        The {sorted.length} products on this site from A to Z, with their composition.
+        Our products from A to Z, with their composition.
       </p>
       <table className="table">
         <thead>

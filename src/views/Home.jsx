@@ -7,9 +7,9 @@ export default function Home() {
   return (
     <>
       <Landing />
+      <Contact />
       <Walk />
       <Finder />
-      <Contact />
     </>
   );
 }

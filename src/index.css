@@ -217,7 +217,7 @@ h2 {
 
 /* Landing: the company first */
 .landing {
-  --size: min(47vw, 92svh, 800px);
+  --size: min(38vw, 72svh, 620px);
   position: relative;
   display: grid;
   align-items: center;
@@ -229,7 +229,7 @@ h2 {
 .landing-art {
   position: absolute;
   top: calc(50% + var(--head) / 2 - var(--size) / 2);
-  right: max(0px, calc(50vw - 930px));
+  right: max(3vw, calc(50vw - 680px));
   width: var(--size);
   height: var(--size);
 }
@@ -274,7 +274,7 @@ h2 {
   margin-top: clamp(18px, 3.8svh, 36px);
 }
 .landing-more {
-  width: min(640px, 47vw);
+  width: min(640px, 50vw);
   margin-top: clamp(14px, 2.8svh, 26px);
   font-size: clamp(16px, min(1.25vw, 2.2svh), 18px);
   line-height: 1.5;
@@ -416,13 +416,12 @@ h2 {
 .chapter ul {
   display: flex;
   align-items: flex-end;
-  gap: clamp(26px, 4.4vw, 76px);
-  margin-right: clamp(26px, 4.4vw, 76px);
 }
 .stand {
   --near: 1;
   flex: none;
   width: max(calc(var(--tall) * var(--h) * var(--r)), 190px);
+  margin-right: clamp(26px, 4.4vw, 76px);
 }
 .stand a {
   position: relative;
@@ -1029,27 +1028,63 @@ h2 {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* The logo stands above the name */
+  /* A small logo in the top corner, then the name. Who we are and both buttons
+     fit on the first screen of a small phone. */
   .landing {
-    --size: min(84vw, 38svh);
+    --size: clamp(92px, 16.5svh, 132px);
+    --gap: clamp(12px, 2.3svh, 26px);
     align-items: start;
-    padding-top: calc(var(--head) + var(--size) * 0.94);
+    min-height: 100svh;
+    padding-top: calc(var(--size) + 16px);
+    padding-bottom: calc(var(--gap) * 1.4);
   }
   .landing-art {
-    top: calc(var(--head) - var(--size) * 0.06);
+    top: 12px;
     right: auto;
-    left: calc(50vw - var(--size) / 2);
+    left: calc(max(18px, 3.4vw) - var(--size) * 0.06);
+  }
+  .landing-copy {
+    display: flex;
+    flex-direction: column;
+    scroll-margin-top: 400px;
   }
   .landing h1 {
-    font-size: clamp(36px, 12.4vw, 76px);
+    font-size: clamp(34px, min(10.9vw, 6.6svh), 72px);
+    line-height: 1;
   }
   .landing-lead {
-    max-width: 26em;
-    font-size: 18px;
+    max-width: 34em;
+    margin-top: var(--gap);
+    font-size: clamp(16.5px, 2.35svh, 20px);
+    line-height: 1.42;
+    text-wrap: pretty;
+  }
+  .landing-links {
+    order: 1;
+    margin-top: calc(var(--gap) * 1.25);
   }
   .landing-more {
+    order: 2;
     width: min(100%, 660px);
-    font-size: 17px;
+    margin-top: calc(var(--gap) * 1.4);
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .landing-more ul {
+    gap: 7px 14px;
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+  .header[data-top] {
+    background: none;
+    backdrop-filter: none;
+  }
+  .header .brand {
+    transition: opacity 0.2s;
+  }
+  .header[data-top] .brand {
+    opacity: 0;
+    pointer-events: none;
   }
 }
 
@@ -1065,7 +1100,11 @@ h2 {
     height: 34px;
   }
   .menu-button {
-    display: block;
+    display: grid;
+    place-content: center;
+    height: 44px;
+    line-height: 1;
+    background: #fff;
   }
   .menu {
     position: absolute;
@@ -1100,12 +1139,62 @@ h2 {
   }
   .landing-more ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px 14px;
   }
 
   .walk-pin {
-    --tall: clamp(190px, 39svh, 340px);
-    --floor: clamp(206px, 28svh, 250px);
+    --tall: clamp(160px, calc(100svh - 430px), 340px);
+    --floor: clamp(196px, 28svh, 240px);
+  }
+  /* The heading stands still at the top, each range has its name above its packs */
+  .walk-track {
+    position: relative;
+    padding-inline: 18px;
+  }
+  .walk-intro {
+    position: absolute;
+    top: calc(var(--head) + clamp(8px, 2.4svh, 26px));
+    left: 18px;
+    width: auto;
+    padding: 0;
+  }
+  .walk-intro h2 {
+    font-size: 34px;
+    white-space: nowrap;
+  }
+  .walk-intro p {
+    display: none;
+  }
+  .chapter {
+    display: block;
+    flex: none;
+  }
+  .chapter ul {
+    min-height: var(--tall);
+  }
+  .stand {
+    width: max(calc(var(--tall) * var(--h) * var(--r)), 236px);
+  }
+  .stand-text {
+    width: max(100%, 236px);
+  }
+  .stand-name {
+    font-size: 18px;
+  }
+  .chapter-head {
+    width: max-content;
+    margin-inline: 0 40px;
+    margin-bottom: clamp(0px, 1.6svh, 18px);
+    padding: 0;
+  }
+  .chapter-head h3 {
+    font-size: 21px;
+  }
+  .chapter-head p {
+    display: none;
+  }
+  .chapter-head a {
+    margin-top: 0;
+    font-size: 15px;
   }
   .walk-nav {
     gap: 6px;

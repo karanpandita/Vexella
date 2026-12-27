@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { cleanName, inRange, packSrcSet, packUrl, productList, ranges } from '../constants';
+import { cleanName, packSrcSet, packUrl, productList, ranges } from '../constants';
 import { gsap, ScrollTrigger, useMotion } from '../lib/gsap';
 import { href } from '../lib/href';
 
@@ -33,14 +33,12 @@ const chapters = ranges
   .filter((range) => shelf[range.id])
   .map((range) => ({
     ...range,
-    count: inRange(range.id).length,
     packs: shelf[range.id].map((item) => ({
       ...item,
       photo: item.photo ?? item.pack,
       product: productList.find((p) => p.pack === item.pack),
     })),
   }));
-const onShelf = chapters.reduce((sum, c) => sum + c.packs.length, 0);
 
 const clamp = gsap.utils.clamp(0, 1);
 // Short screens, such as a phone on its side, scroll the shelf by hand instead.
@@ -54,6 +52,7 @@ export default function Walk() {
     const track = section.querySelector('.walk-track');
     const packs = [...section.querySelectorAll('.stand')];
     const parts = [...section.querySelectorAll('.chapter')];
+    const intro = section.querySelector('.walk-intro');
     const bars = [...section.querySelectorAll('.walk-nav button')];
     const view = () => pin.clientWidth;
     const distance = () => Math.max(1, track.scrollWidth - view());
@@ -74,7 +73,10 @@ export default function Walk() {
 
     // The pack in the middle of the screen stands forward and shows its name.
     const show = () => {
-      const eye = view() / 2 - Number(gsap.getProperty(track, 'x'));
+      const x = Number(gsap.getProperty(track, 'x'));
+      const eye = view() / 2 - x;
+      // On a phone the heading stays while the packs pass under it.
+      gsap.set(intro, { x: view() > 700 ? 0 : -x });
       packs.forEach((el, i) => {
         const near = clamp(1 - Math.abs(middles[i] - eye) / (view() * 0.5 + 120));
         el.style.setProperty('--near', (near * near * (3 - 2 * near)).toFixed(3));
@@ -108,7 +110,7 @@ export default function Walk() {
       trigger: pin,
       pin: true,
       start: 'top top',
-      end: () => `+=${distance() * 0.8}`,
+      end: () => `+=${distance() * (view() > 700 ? 0.8 : 0.65)}`,
       scrub: 0.6,
       invalidateOnRefresh: true,
       onRefresh: () => {
@@ -159,7 +161,7 @@ export default function Walk() {
         <div className="walk-track">
           <div className="walk-intro">
             <h2>Our products</h2>
-            <p>{productList.length} of them are on this site, from injectable antibiotics to vitamins.</p>
+            <p>From injectable antibiotics to vitamins.</p>
           </div>
           {chapters.map((c) => (
             <section key={c.id} className="chapter" aria-labelledby={`shelf-${c.id}`}>
@@ -167,8 +169,8 @@ export default function Walk() {
                 <h3 id={`shelf-${c.id}`}>{c.label}</h3>
                 <p>{c.text}</p>
                 <a href={href(`/range/${c.id}`)}>
-                  See all {c.count}
-                  <span className="sr-only"> products in {c.label.toLowerCase()}</span>
+                  See the full range
+                  <span className="sr-only"> of {c.label.toLowerCase()}</span>
                 </a>
               </div>
               <ul>
@@ -203,7 +205,7 @@ export default function Walk() {
             </section>
           ))}
           <div className="walk-end">
-            <p>{productList.length - onShelf} more products are in the list.</p>
+            <p>There are more products in the list.</p>
             <a className="button" href="#find">
               Find a product
             </a>

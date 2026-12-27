@@ -1,4 +1,4 @@
-import { cleanName, EMAIL, forms, inRange, productList, ranges } from './constants';
+import { cleanName, EMAIL, forms, productList, ranges } from './constants';
 
 export const SITE = 'https://www.vexellapharmaceuticals.com';
 export const COMPANY = 'Vexella Pharmaceuticals';
@@ -93,7 +93,7 @@ const rangePage = (r) => {
     path,
     view: 'range',
     id: r.id,
-    title: `${r.label}: ${inRange(r.id).length} products | ${COMPANY}`,
+    title: `${r.label} products | ${COMPANY}`,
     description: `${r.label} from ${COMPANY}. ${r.text}`,
     data: [crumbs([r.label, path])],
   };
@@ -103,7 +103,7 @@ export const home = {
   path: '/',
   view: 'home',
   title: `${COMPANY} | Prescription medicines and nutrition products`,
-  description: `${COMPANY} is an Indian pharmaceutical company, started in April 2010. Search prescription medicines and nutrition products by name or ingredient.`,
+  description: `${COMPANY} is an Indian pharmaceutical company, started in April 2010. See who we are, how to reach us, and our prescription medicines and nutrition products.`,
   data: [
     organization,
     {
@@ -121,7 +121,7 @@ const table = {
   path: '/products',
   view: 'table',
   title: `Product list with compositions | ${COMPANY}`,
-  description: `${productList.length} products from ${COMPANY} with their composition, form and class of medicine, from A to Z.`,
+  description: `Products from ${COMPANY} with their composition, form and class of medicine, from A to Z.`,
   data: [crumbs(['Product list', '/products'])],
 };
 

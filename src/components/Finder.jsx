@@ -1,5 +1,5 @@
 import { useDeferredValue, useEffect, useMemo, useState } from 'react';
-import { cleanName, findProducts, forms, productList } from '../constants';
+import { cleanName, findProducts, forms } from '../constants';
 import { gsap, ScrollTrigger, useMotion } from '../lib/gsap';
 import { href } from '../lib/href';
 
@@ -65,14 +65,14 @@ export default function Finder() {
             aria-pressed={filter === f.id}
             onClick={() => setFilter(f.id)}
           >
-            {f.label} <span>{findProducts('', f.id).length}</span>
+            {f.label}
           </button>
         ))}
       </div>
 
       <div className="wrap">
         <p className="sr-only" role="status">
-          Showing {shown.length} of {productList.length} products
+          {found.length > 0 ? 'The list shows the products that match.' : 'No product matches.'}
         </p>
         {found.length > 0 ? (
           <ul className="lines">
@@ -93,14 +93,14 @@ export default function Finder() {
               Nothing matches “{deferred.trim()}”{filter !== 'all' && ` in ${filters.find((f) => f.id === filter).label.toLowerCase()}`}.
             </p>
             <button type="button" className="button" onClick={clear}>
-              Show all {productList.length} products
+              Show all products
             </button>
           </div>
         )}
         {shown.length < found.length && (
           <p className="more">
             <button type="button" className="button button-line" onClick={() => setAll(true)}>
-              Show all {found.length} products
+              Show all products
             </button>
           </p>
         )}

@@ -92,8 +92,8 @@ export default function Landing() {
         </p>
         <div className="landing-more">
           <p>
-            Vexella Pharmaceuticals has standard quality products and has all range segments, with
-            about 50 products. Our therapeutic areas are:
+            Vexella Pharmaceuticals has standard quality products and has all range segments. Our
+            therapeutic areas are:
           </p>
           <ul>
             {areas.map((area) => (
