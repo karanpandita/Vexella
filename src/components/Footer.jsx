@@ -49,7 +49,7 @@ export default function Footer() {
           doctor or pharmacist before you start, stop or change a medicine, and tell them about any
           side effect. You can also report a side effect to the Pharmacovigilance Programme of India.
         </p>
-        <p>© Vexella Pharmaceuticals Pvt Ltd. All rights reserved.</p>
+        <p>© Vexella Pharmaceuticals. All rights reserved.</p>
       </div>
     </footer>
   );

@@ -15,7 +15,6 @@ const organization = {
   '@type': 'Organization',
   '@id': `${SITE}/#organization`,
   name: COMPANY,
-  legalName: 'Vexella Pharmaceuticals Pvt Ltd',
   url: `${SITE}/`,
   logo: `${SITE}/logo-square.png`,
   email: EMAIL,
