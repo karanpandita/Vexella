@@ -29,7 +29,15 @@ export default function ProductView({ id }) {
       <div className="product">
         <Tile product={p} sizes="(min-width: 900px) 560px, 92vw" eager />
         <div>
-          <h1>{name}</h1>
+          <h1>
+            {name.split(' ').flatMap((word, i) => [
+              i > 0 && ' ',
+              // keeps a name such as CLINRON-600 on one line
+              <span key={i} className="whitespace-nowrap">
+                {word}
+              </span>,
+            ])}
+          </h1>
           <p className="lead">{p.kind}</p>
           {p.warning && <p className="warning">{p.warning}</p>}
           <dl className="facts">
