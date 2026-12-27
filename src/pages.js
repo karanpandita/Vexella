@@ -59,7 +59,7 @@ const productPage = (p) => {
     view: 'product',
     id: p.id,
     title: `${name}: ${list(p.actives.slice(0, 3).map(small))} | ${COMPANY}`,
-    description: `${name} by ${COMPANY} contains ${list(p.actives.map(small))}. ${p.kind}. See the composition, form and pack details.`,
+    description: `${name}${p.otherMaker ? '' : ` by ${COMPANY}`} contains ${list(p.actives.map(small))}. ${p.kind}. See the composition, form and pack details.`,
     data: [
       crumbs([range.label, `/range/${range.id}`], [name, path]),
       {

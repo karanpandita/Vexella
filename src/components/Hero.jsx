@@ -10,7 +10,7 @@ const lineup = [
   { pack: 'VEXCOF', h: 0.92, r: 0.802 },
   { pack: 'MEROVEX', h: 0.8, r: 0.805 },
   { pack: 'VEXEZONE', h: 0.86, r: 1.299 },
-  { pack: 'VEXQ', h: 0.54, r: 1.6 },
+  { pack: 'VEXQ', h: 0.74, r: 1.002 },
   { pack: 'VEXOTUS', h: 0.84, r: 0.761 },
   { pack: 'NERVEX', h: 0.8, r: 0.903 },
   { pack: 'RABIVEXD', h: 0.52, r: 1.608 },

@@ -51,7 +51,7 @@ export const ranges = [
   {
     id: 'anti-infectives',
     label: 'Anti-infectives',
-    text: 'Injectable and oral antibiotics: cephalosporins, carbapenems, penicillin combinations, macrolides, a penem and a rifamycin.',
+    text: 'Injectable and oral antibiotics: cephalosporins, carbapenems, penicillin combinations, macrolides, a lincosamide, a penem and a rifamycin.',
   },
   {
     id: 'gastroenterology',
@@ -87,6 +87,7 @@ export const ranges = [
 //   rx:     true when it needs a prescription (Schedule H or H1, or Rx printed on the pack)
 //   onPack: words printed on the pack, such as the route or the pack size
 //   warning: a warning the law requires with the product
+//   otherMaker: true when the pack carries another company's mark. The page then names no company
 //   framed: true when the photo is a flat label or has its own background (not a cut-out)
 const products = [
   {
@@ -142,6 +143,19 @@ const products = [
     pack: 'NERVEX25',
   },
   {
+    id: 33,
+    slug: 'nervex-g-tablets',
+    name: "NERVEX-G Tablets",
+    composition: "Gabapentin + Nortriptyline + Methylcobalamin",
+    range: 'neurology-and-pain',
+    actives: ['Gabapentin', 'Nortriptyline', 'Methylcobalamin'],
+    kind: 'Gabapentinoid with nortriptyline and vitamin B12',
+    rx: true,
+    onPack: '10 x 10 tablets',
+    form: 'tablet',
+    pack: 'NERVEXG',
+  },
+  {
     id: 5,
     slug: 'tazovex-4-5-injection',
     name: "TAZOVEX 4.5 injection",
@@ -153,6 +167,20 @@ const products = [
     onPack: 'For I.V. use only. 4.5 GM',
     form: 'injection',
     pack: 'TAZOVEX',
+  },
+  {
+    id: 34,
+    slug: 'clinron-600-injection',
+    name: "CLINRON-600 injection",
+    composition: "Clindamycin 600 mg / 4 ml",
+    range: 'anti-infectives',
+    actives: ['Clindamycin'],
+    kind: 'Lincosamide antibiotic',
+    rx: true,
+    onPack: 'For IM / IV use only. 4 ml ampoule',
+    form: 'injection',
+    pack: 'CLINRON',
+    otherMaker: true,
   },
   {
     id: 6,
@@ -189,7 +217,7 @@ const products = [
     actives: ['Coenzyme Q10', 'Omega 3 fatty acids', 'Lycopene', 'L-carnitine', 'Multivitamins'],
     kind: 'Coenzyme Q10 with vitamins and omega 3',
     rx: false,
-    onPack: '10 x 10 capsules',
+    onPack: '10 x 1 x 10 capsules',
     form: 'capsule',
     pack: 'VEXQ',
   },
