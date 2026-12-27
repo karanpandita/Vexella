@@ -1034,7 +1034,7 @@ h2 {
     --size: clamp(92px, 16.5svh, 132px);
     --gap: clamp(12px, 2.3svh, 26px);
     align-items: start;
-    min-height: 100svh;
+    min-height: min(100svh, 780px);
     padding-top: calc(var(--size) + 16px);
     padding-bottom: calc(var(--gap) * 1.4);
   }
@@ -1074,6 +1074,61 @@ h2 {
     gap: 7px 14px;
     margin-top: 12px;
     padding-top: 12px;
+  }
+  .walk-pin {
+    --tall: clamp(160px, calc(100svh - 430px), 440px);
+    --floor: clamp(196px, 28svh, 240px);
+  }
+  /* The heading stands still at the top, each range has its name above its packs */
+  .walk-track {
+    position: relative;
+    padding-inline: 18px;
+  }
+  .walk-intro {
+    position: absolute;
+    top: calc(var(--head) + clamp(8px, 2.4svh, 26px));
+    left: 18px;
+    width: auto;
+    padding: 0;
+  }
+  .walk-intro h2 {
+    font-size: 34px;
+    white-space: nowrap;
+  }
+  .walk-intro p {
+    display: none;
+  }
+  .chapter {
+    display: block;
+    flex: none;
+  }
+  .chapter ul {
+    min-height: var(--tall);
+  }
+  .stand {
+    width: max(calc(var(--tall) * var(--h) * var(--r)), 236px);
+  }
+  .stand-text {
+    width: max(100%, 236px);
+  }
+  .stand-name {
+    font-size: 18px;
+  }
+  .chapter-head {
+    width: max-content;
+    margin-inline: 0 40px;
+    margin-bottom: clamp(0px, 1.6svh, 18px);
+    padding: 0;
+  }
+  .chapter-head h3 {
+    font-size: 21px;
+  }
+  .chapter-head p {
+    display: none;
+  }
+  .chapter-head a {
+    margin-top: 0;
+    font-size: 15px;
   }
   .header[data-top] {
     background: none;
@@ -1144,57 +1199,6 @@ h2 {
   .walk-pin {
     --tall: clamp(160px, calc(100svh - 430px), 340px);
     --floor: clamp(196px, 28svh, 240px);
-  }
-  /* The heading stands still at the top, each range has its name above its packs */
-  .walk-track {
-    position: relative;
-    padding-inline: 18px;
-  }
-  .walk-intro {
-    position: absolute;
-    top: calc(var(--head) + clamp(8px, 2.4svh, 26px));
-    left: 18px;
-    width: auto;
-    padding: 0;
-  }
-  .walk-intro h2 {
-    font-size: 34px;
-    white-space: nowrap;
-  }
-  .walk-intro p {
-    display: none;
-  }
-  .chapter {
-    display: block;
-    flex: none;
-  }
-  .chapter ul {
-    min-height: var(--tall);
-  }
-  .stand {
-    width: max(calc(var(--tall) * var(--h) * var(--r)), 236px);
-  }
-  .stand-text {
-    width: max(100%, 236px);
-  }
-  .stand-name {
-    font-size: 18px;
-  }
-  .chapter-head {
-    width: max-content;
-    margin-inline: 0 40px;
-    margin-bottom: clamp(0px, 1.6svh, 18px);
-    padding: 0;
-  }
-  .chapter-head h3 {
-    font-size: 21px;
-  }
-  .chapter-head p {
-    display: none;
-  }
-  .chapter-head a {
-    margin-top: 0;
-    font-size: 15px;
   }
   .walk-nav {
     gap: 6px;

@@ -75,8 +75,8 @@ export default function Walk() {
     const show = () => {
       const x = Number(gsap.getProperty(track, 'x'));
       const eye = view() / 2 - x;
-      // On a phone the heading stays while the packs pass under it.
-      gsap.set(intro, { x: view() > 700 ? 0 : -x });
+      // On phones and tablets the heading stays while the packs pass under it.
+      gsap.set(intro, { x: view() > 900 ? 0 : -x });
       packs.forEach((el, i) => {
         const near = clamp(1 - Math.abs(middles[i] - eye) / (view() * 0.5 + 120));
         el.style.setProperty('--near', (near * near * (3 - 2 * near)).toFixed(3));
@@ -110,7 +110,7 @@ export default function Walk() {
       trigger: pin,
       pin: true,
       start: 'top top',
-      end: () => `+=${distance() * (view() > 700 ? 0.8 : 0.65)}`,
+      end: () => `+=${distance() * (view() > 900 ? 0.8 : 0.65)}`,
       scrub: 0.6,
       invalidateOnRefresh: true,
       onRefresh: () => {
