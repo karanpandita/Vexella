@@ -54,7 +54,6 @@ const productPage = (p) => {
   const path = `/products/${p.slug}`;
   const range = ranges.find((r) => r.id === p.range);
   const form = forms.find((f) => f.id === p.form);
-  const supplement = range.id === 'vitamins-and-nutrition' && !p.rx;
   return {
     path,
     view: 'product',
@@ -68,16 +67,18 @@ const productPage = (p) => {
         name,
         url: SITE + path,
         publisher: { '@id': `${SITE}/#organization` },
+        // Not Drug or DietarySupplement: both count as a Product, and Google
+        // then asks for a price or reviews, which this site does not have.
         about: {
-          '@type': supplement ? 'DietarySupplement' : 'Drug',
+          '@type': 'Substance',
           name,
+          description: [
+            p.kind,
+            form && `Form: ${form.one}`,
+            p.rx && 'Prescription medicine',
+            p.warning,
+          ].filter(Boolean).map((t) => t.replace(/\.$/, '')).join('. ') + '.',
           activeIngredient: p.actives,
-          ...(form && { dosageForm: form.one }),
-          ...(supplement
-            ? { description: p.kind }
-            : { drugClass: { '@type': 'DrugClass', name: p.kind } }),
-          ...(p.rx && { prescriptionStatus: 'https://schema.org/PrescriptionOnly' }),
-          ...(p.warning && { warning: p.warning }),
         },
       },
     ],
