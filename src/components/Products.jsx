@@ -3,25 +3,42 @@ import { cleanName, findProducts, packSrcSet, packUrl, productList } from '../co
 import { gsap, ScrollTrigger, useMotion } from '../lib/gsap';
 import { href } from '../lib/href';
 
-// The clearest pack photos come first, in this order. All other products follow,
-// those with a photo between those without one.
-const first = [
-  'VEXEZONE',
-  'CLINRON',
-  'MEROVEX',
-  'VEXETAZ',
-  'NERVEXG',
-  'CALIVEXPLUS',
-  'VEXOTUS',
-  'VEXOFIT',
-  'TAZOVEX',
-  'VEXEPENEM',
-  'VEXQ',
-  'NERVEX',
-  'BUTACEF',
-  'NERVEX25',
-  'RABIVEXD',
-  'CALIVEX',
+// The order on the page. To move a product, move its line. One that is not listed goes to the end.
+const order = [
+  'vexezone-1-5-injection',
+  'merovex-1-5-injection',
+  'clinron-600-injection',
+  'vexetaz-4-5-injection',
+  'nervex-g-tablets',
+  'calivex-plus-capsules',
+  'vexotus-d-syrup',
+  'vexofit-drops',
+  'tazovex-4-5-injection',
+  'vexepenem-1gm-injection',
+  'vex-q10-capsules',
+  'nervex-capsules',
+  'butacef-1gm-injection',
+  'nervex-2-5-injection',
+  'rabivex-d-capsules',
+  'calivex-d3-tablets',
+  'rabivex-ls-capsules',
+  'cypovex-syrup',
+  'gabavex-nt-400-tablets',
+  'vex-gold-capsules',
+  'vex-cof-syrup',
+  'aceclovex-sp',
+  'nervex-p-capsules',
+  'vexofit-syrup',
+  'vexogut-sachet',
+  'vex-kast-tablets',
+  'azivex-500-tablets',
+  'rifavax-400-tablets',
+  'farovax-300-tablets',
+  'azivex-250',
+  'azivex-100',
+  'protivex-powder',
+  'esovex-d-capsules',
+  'aceclovex-th-tablets',
 ];
 // Another picture of the pack, when the product's own one shows more than the box.
 const photos = { BUTACEF: 'BUTACEF1' };
@@ -65,17 +82,8 @@ const groups = [
   { id: 'powders', label: 'Powders and sachets', forms: ['powder'] },
 ];
 
-const front = first.map((pack) => productList.find((p) => p.pack === pack)).filter(Boolean);
-const others = productList.filter((p) => !front.includes(p));
-const withPhoto = others.filter((p) => p.pack);
-const without = others.filter((p) => !p.pack);
-// On a phone, two to a row, the pictures change sides from one row to the next.
-const mixed = [];
-for (let i = 0; i < Math.max(withPhoto.length, without.length); i += 1) {
-  const pair = [withPhoto[i], without[i]];
-  mixed.push(...(i % 2 ? pair.reverse() : pair).filter(Boolean));
-}
-const ordered = [...front, ...mixed];
+const place = (p) => (order.includes(p.slug) ? order.indexOf(p.slug) : order.length);
+const ordered = [...productList].sort((a, b) => place(a) - place(b));
 
 function Picture({ product: p }) {
   if (!p.pack) {
