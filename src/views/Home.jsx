@@ -1,15 +1,13 @@
 import Contact from '../components/Contact';
-import Finder from '../components/Finder';
 import Landing from '../components/Landing';
-import Walk from '../components/Walk';
+import Products from '../components/Products';
 
 export default function Home() {
   return (
     <>
       <Landing />
+      <Products />
       <Contact />
-      <Walk />
-      <Finder />
     </>
   );
 }

@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import { areas } from '../constants';
 import { gsap, useMotion } from '../lib/gsap';
 import { drawLogo } from '../lib/logo3d';
 
@@ -86,21 +85,17 @@ export default function Landing() {
             <span>Pharmaceuticals</span>
           </span>
         </h1>
+        {/* The company's own words. Only the name and "Orthopaedics" differ from the text it sent. */}
         <p className="landing-lead">
-          Vexella Pharmaceuticals is an Indian pharmaceuticals company, started in April 2010, and a
-          wholesale supply company that develops, sources, and distributes therapies in India.
+          Vexella Pharmaceuticals is an Indian Pharmaceuticals Company Started in April 2010 and
+          wholesale supply that develops, sources, and distributes therapies in India
         </p>
-        <div className="landing-more">
-          <p>
-            Vexella Pharmaceuticals has standard quality products and has all range segments. Our
-            therapeutic areas are:
-          </p>
-          <ul>
-            {areas.map((area) => (
-              <li key={area}>{area}</li>
-            ))}
-          </ul>
-        </div>
+        <p className="landing-more">
+          Vexella Pharmaceuticals Has Standard Quality Products &amp; Has All Range Segments About 50
+          Products Our Therapeutic areas Are Antibiotics, Cardiology Products, Neurology Products,
+          Orthopaedics, diabetes care, Gastro care, pain and bone health, antitussive Products, and{' '}
+          <span className="whitespace-nowrap">nutrition/wellness.</span>
+        </p>
         <p className="landing-links">
           <a className="button" href="#product">
             See our products

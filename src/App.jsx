@@ -4,13 +4,11 @@ import Home from './views/Home';
 import Missing from './views/Missing';
 import ProductList from './views/ProductList';
 import ProductView from './views/ProductView';
-import RangeView from './views/RangeView';
 import { useRefreshOnLoad } from './lib/gsap';
 
 const views = {
   home: Home,
   table: ProductList,
-  range: RangeView,
   product: ProductView,
   missing: Missing,
 };

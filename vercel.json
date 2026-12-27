@@ -6,6 +6,11 @@
       "source": "/products/vexotus-syrup",
       "destination": "/products/vexotus-d-syrup",
       "permanent": true
+    },
+    {
+      "source": "/range/:path*",
+      "destination": "/products",
+      "permanent": true
     }
   ]
 }

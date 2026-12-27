@@ -46,20 +46,7 @@ export const forms = [
   },
 ];
 
-// The product range, by medical area. Each one has a page at /range/ID.
-// The areas Vexella works in, as the company gives them. The site groups its products by `ranges`.
-export const areas = [
-  'Antibiotics',
-  'Cardiology products',
-  'Neurology products',
-  'Orthopaedics',
-  'Diabetes care',
-  'Gastro care',
-  'Pain and bone health',
-  'Antitussive products',
-  'Nutrition/wellness',
-];
-
+// Medical areas. Visitors do not see them: they only choose the related products on a product page.
 export const ranges = [
   {
     id: 'anti-infectives',
@@ -595,14 +582,9 @@ const index = new Map(
   }),
 );
 
-// `filter` is 'all', a form id or a range id.
-export const findProducts = (query, filter) => {
+export const findProducts = (query) => {
   const parts = query.split(/\s+/).map(squash).filter(Boolean);
-  return productList.filter(
-    (p) =>
-      (filter === 'all' || p.form === filter || p.range === filter) &&
-      parts.every((w) => index.get(p.id).includes(w)),
-  );
+  return productList.filter((p) => parts.every((w) => index.get(p.id).includes(w)));
 };
 
 export const cleanName = (product) => product.name.replace(/\s+/g, ' ').trim();

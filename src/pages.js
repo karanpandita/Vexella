@@ -1,4 +1,4 @@
-import { cleanName, EMAIL, forms, productList, ranges } from './constants';
+import { cleanName, EMAIL, forms, productList } from './constants';
 
 export const SITE = 'https://www.vexellapharmaceuticals.com';
 export const COMPANY = 'Vexella Pharmaceuticals';
@@ -54,7 +54,6 @@ const crumbs = (...steps) => ({
 const productPage = (p) => {
   const name = cleanName(p);
   const path = `/products/${p.slug}`;
-  const range = ranges.find((r) => r.id === p.range);
   const form = forms.find((f) => f.id === p.form);
   return {
     path,
@@ -63,7 +62,7 @@ const productPage = (p) => {
     title: `${name}: ${list(p.actives.slice(0, 3).map(small))} | ${COMPANY}`,
     description: `${name}${p.otherMaker ? '' : ` by ${COMPANY}`} contains ${list(p.actives.map(small))}. ${p.kind}. See the composition, form and pack details.`,
     data: [
-      crumbs([range.label, `/range/${range.id}`], [name, path]),
+      crumbs(['Product list', '/products'], [name, path]),
       {
         '@type': 'MedicalWebPage',
         name,
@@ -87,23 +86,11 @@ const productPage = (p) => {
   };
 };
 
-const rangePage = (r) => {
-  const path = `/range/${r.id}`;
-  return {
-    path,
-    view: 'range',
-    id: r.id,
-    title: `${r.label} products | ${COMPANY}`,
-    description: `${r.label} from ${COMPANY}. ${r.text}`,
-    data: [crumbs([r.label, path])],
-  };
-};
-
 export const home = {
   path: '/',
   view: 'home',
   title: `${COMPANY} | Prescription medicines and nutrition products`,
-  description: `${COMPANY} is an Indian pharmaceutical company, started in April 2010. See who we are, how to reach us, and our prescription medicines and nutrition products.`,
+  description: `${COMPANY} is an Indian pharmaceutical company, started in April 2010. See who we are, our prescription medicines and nutrition products, and how to reach us.`,
   data: [
     organization,
     {
@@ -121,7 +108,7 @@ const table = {
   path: '/products',
   view: 'table',
   title: `Product list with compositions | ${COMPANY}`,
-  description: `Products from ${COMPANY} with their composition, form and class of medicine, from A to Z.`,
+  description: `Products from ${COMPANY} with their composition and form, from A to Z.`,
   data: [crumbs(['Product list', '/products'])],
 };
 
@@ -133,6 +120,6 @@ export const notFound = {
   data: [],
 };
 
-export const pages = [home, table, ...ranges.map(rangePage), ...productList.map(productPage)];
+export const pages = [home, table, ...productList.map(productPage)];
 
 export const findPage = (path) => pages.find((p) => p.path === path) ?? notFound;

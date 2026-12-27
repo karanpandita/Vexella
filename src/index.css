@@ -274,24 +274,11 @@ h2 {
   margin-top: clamp(18px, 3.8svh, 36px);
 }
 .landing-more {
-  width: min(640px, 50vw);
-  margin-top: clamp(14px, 2.8svh, 26px);
-  font-size: clamp(16px, min(1.25vw, 2.2svh), 18px);
-  line-height: 1.5;
-}
-.landing-more ul {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(5px, 1.1svh, 11px) 20px;
-  margin-top: clamp(12px, 2.2svh, 20px);
-  padding-top: clamp(12px, 2.2svh, 20px);
-  border-top: 1.5px solid var(--navy);
-}
-.landing-more li {
-  color: var(--navy);
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.3;
+  max-width: min(640px, 48vw);
+  margin-top: clamp(12px, 2.4svh, 22px);
+  font-size: clamp(16px, min(1.3vw, 2.3svh), 19px);
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 
 /* On load the name rises and the rest follows. This is CSS and not GSAP,
@@ -332,254 +319,102 @@ h2 {
   }
 }
 
-/* The shelf: every clear pack once, passing from right to left */
-.walk {
-  /* A link here lands where the shelf fills the screen */
-  scroll-margin-top: calc(var(--head) * -1);
+/* Every product: the pack, the name, then the salt */
+.products {
+  padding-block: clamp(26px, 4.4vw, 72px) clamp(56px, 6vw, 96px);
 }
-.walk[data-near] .stand-mirror {
-  background-image: var(--pack);
+.products-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+  gap: 14px 48px;
+  align-items: end;
 }
-.walk-pin {
-  --tall: clamp(200px, 55svh, 600px);
-  --floor: clamp(178px, 24svh, 236px);
-  position: relative;
-  height: max(520px, 100svh);
-  overflow: auto hidden;
-  background: linear-gradient(
-    #fff calc(100% - var(--floor) - 150px),
-    #e6f1f4 calc(100% - var(--floor)),
-    #fff calc(100% - var(--floor) + 130px)
-  );
-}
-.walk-track {
-  display: flex;
-  align-items: flex-end;
-  width: max-content;
-  height: 100%;
-  padding: 0 max(18px, calc(50vw - 660px + 48px)) var(--floor);
-  will-change: transform;
-}
-.walk-intro,
-.chapter-head,
-.walk-end {
-  flex: none;
-  align-self: flex-end;
-}
-.walk-intro {
-  width: min(74vw, 430px);
-  padding-bottom: calc(var(--tall) * 0.12);
-}
-.walk-intro h2 {
-  font-size: clamp(38px, min(5vw, 10svh), 76px);
+.products h2 {
+  font-size: clamp(34px, 4.6vw, 68px);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.03em;
 }
-.walk-intro p,
-.walk-end p {
-  max-width: 22em;
-  margin-top: 16px;
-  color: var(--navy);
-  font-size: clamp(17px, 1.3vw, 20px);
-  line-height: 1.45;
-}
-.chapter {
+.picks {
   display: flex;
-  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: clamp(12px, 1.6vw, 22px);
 }
-.chapter-head {
-  width: min(70vw, 300px);
-  margin-inline: clamp(10px, 3vw, 48px) clamp(28px, 3.6vw, 60px);
-  padding-bottom: calc(var(--tall) * 0.12);
-}
-.chapter-head h3 {
-  font-size: clamp(27px, 2.7vw, 40px);
-  line-height: 1.06;
-  letter-spacing: -0.02em;
-}
-.chapter-head p {
-  margin-top: 12px;
-  font-size: 16px;
-  line-height: 1.45;
-}
-.chapter-head a {
-  display: inline-flex;
-  align-items: center;
+.picks button {
   min-height: 44px;
-  margin-top: 4px;
-  color: var(--teal);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  padding: 0 18px;
+  border-radius: 22px;
+  background: var(--pale);
+  color: var(--navy);
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.2s;
 }
-.chapter ul {
-  display: flex;
-  align-items: flex-end;
+.picks button:hover {
+  background: #dcebef;
 }
-.stand {
-  --near: 1;
-  flex: none;
-  width: max(calc(var(--tall) * var(--h) * var(--r)), 190px);
-  margin-right: clamp(26px, 4.4vw, 76px);
+.picks button[aria-pressed='true'] {
+  background: var(--navy);
+  color: #fff;
 }
-.stand a {
-  position: relative;
+.items {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(26px, 3.4vw, 48px) clamp(14px, 2vw, 28px);
+  margin-top: clamp(20px, 3vw, 44px);
+}
+.item a {
   display: block;
+  border-radius: var(--radius);
 }
-.stand-box {
+.item-tile {
   position: relative;
-  display: block;
-  width: calc(var(--tall) * var(--h) * var(--r));
-  height: calc(var(--tall) * var(--h));
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: linear-gradient(#f3f8fa 62%, #e2eef2 84%, #edf5f7);
+}
+.item-pack {
+  position: absolute;
+  inset: auto 0 11%;
   margin-inline: auto;
-  transform: scale(calc(0.84 + var(--near) * 0.16));
   transform-origin: 50% 100%;
 }
-.stand-box img,
-.stand-mirror {
+.item-pack::before {
+  content: '';
+  position: absolute;
+  inset: auto -5% -7px;
+  height: 16px;
+  background: radial-gradient(closest-side, rgb(4 48 75 / 0.4), transparent);
+}
+.item-pack img {
   position: relative;
   width: 100%;
   height: 100%;
 }
-.stand-box::before {
-  content: '';
-  position: absolute;
-  inset: auto -4% -11px;
-  height: 24px;
-  background: radial-gradient(closest-side, rgb(4 48 75 / 0.38), transparent);
+.item-pack[data-framed] img {
+  border-radius: 6px;
 }
-/* The pack again, upside down and fading, as a polished floor would show it */
-.stand-mirror {
-  position: absolute;
-  top: calc(100% + 1px);
-  left: 0;
-  background-size: 100% 100%;
-  opacity: 0.2;
-  transform: scaleY(-1);
-  -webkit-mask-image: linear-gradient(transparent 84%, #000);
-  mask-image: linear-gradient(transparent 84%, #000);
-}
-.stand-text {
-  position: absolute;
-  top: calc(100% + 30px);
-  left: 50%;
-  display: grid;
-  gap: 3px;
-  width: max(100%, 230px);
-  font-size: 15px;
-  line-height: 1.35;
+.item-word {
+  padding: 8px;
+  color: var(--navy);
+  font-family: var(--display);
+  font-size: clamp(22px, 2.2vw, 32px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
   text-align: center;
-  opacity: calc(var(--near) * 1.5 - 0.35);
-  transform: translateX(-50%);
 }
-.stand-name {
-  color: var(--navy);
-  font-family: var(--display);
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.2;
-}
-.stand-text .card-rx {
-  margin-top: 0;
-}
-.stand a:is(:hover, :focus-visible) .stand-name {
-  color: var(--teal);
-}
-.stand a:focus-visible .stand-text {
-  opacity: 1;
-}
-.walk-end {
-  width: min(74vw, 380px);
-  margin-left: clamp(10px, 3vw, 50px);
-  padding-bottom: calc(var(--tall) * 0.3);
-}
-.walk-end p {
-  margin: 0 0 20px;
-  font-family: var(--display);
-  font-size: clamp(24px, 2.2vw, 32px);
-  font-weight: 600;
-  line-height: 1.2;
-}
-.walk-nav {
-  position: absolute;
-  inset: auto 0 clamp(8px, 2.2svh, 22px);
-  display: none;
-  grid-auto-columns: 1fr;
-  grid-auto-flow: column;
-  gap: clamp(8px, 1.4vw, 20px);
-}
-.walk-nav button {
-  position: relative;
-  min-height: 48px;
-  padding-top: 8px;
-  color: var(--text);
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.2;
-  text-align: left;
-  transition: color 0.2s;
-}
-.walk-nav button:is(:hover, [data-now]) {
-  color: var(--navy);
-}
-.walk-nav button::before,
-.walk-nav button::after {
-  content: '';
-  position: absolute;
-  inset: 4px 0 auto;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--line);
-}
-.walk-nav button::after {
-  background: var(--orange);
-  transform: scaleX(var(--done, 0));
-  transform-origin: 0 50%;
-}
-/* With motion, scrolling down the page moves the shelf */
-@media (prefers-reduced-motion: no-preference) and (min-height: 520px) {
-  .js .walk-pin {
-    overflow: hidden;
-  }
-  .js .walk-nav {
-    display: grid;
-  }
-}
-
-/* Find a product */
-.finder {
-  padding-block: clamp(56px, 7vw, 104px) clamp(64px, 8vw, 112px);
-}
-.finder-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
-  gap: 24px 48px;
-  align-items: end;
-}
-.finder .filters-row {
-  margin-top: 12px;
-}
-.finder .note {
-  margin-top: clamp(32px, 4vw, 52px);
-}
-.lines {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: clamp(28px, 5vw, 80px);
-  margin-top: 12px;
-}
-.line a {
-  display: block;
-  height: 100%;
-  padding-block: 18px;
-  border-bottom: 1px solid var(--line);
-}
-.line-name,
-.line-made {
+.item-name,
+.item-salt {
   display: block;
 }
-.line-name {
+.item-name {
+  margin-top: 14px;
   color: var(--navy);
   font-family: var(--display);
   font-size: 20px;
@@ -587,20 +422,25 @@ h2 {
   line-height: 1.2;
   transition: color 0.2s;
 }
-.line a:hover .line-name {
+.item a:hover .item-name {
   color: var(--teal);
 }
-.line-made {
-  margin-top: 4px;
-  font-size: 15px;
+.item-salt {
+  margin-top: 5px;
+  font-size: 15.5px;
   line-height: 1.4;
+  overflow-wrap: break-word;
+}
+.products .note {
+  margin-top: clamp(32px, 4vw, 52px);
+}
+/* What a visitor picks stands in place at once */
+.products[data-picked] :is(.item-pack, .item-word) {
+  opacity: 1 !important;
+  transform: none !important;
 }
 
-/* Search, filters and cards */
-.more {
-  margin-top: clamp(32px, 4vw, 52px);
-  text-align: center;
-}
+/* Search and cards */
 .search label {
   display: block;
   margin-bottom: 6px;
@@ -620,40 +460,6 @@ h2 {
 }
 .search input::placeholder {
   color: #5d7583;
-}
-.filters-row {
-  display: flex;
-  gap: 8px;
-  padding-block: 12px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.filters-row button {
-  flex: none;
-  min-height: 44px;
-  padding: 0 18px;
-  border-radius: 22px;
-  background: var(--pale);
-  color: var(--navy);
-  font-size: 16px;
-  font-weight: 500;
-  white-space: nowrap;
-  transition: background-color 0.2s;
-}
-.filters-row button:hover {
-  background: #dcebef;
-}
-.filters-row button span {
-  margin-left: 4px;
-  color: var(--text);
-  font-size: 14px;
-}
-.filters-row button[aria-pressed='true'] {
-  background: var(--navy);
-  color: #fff;
-}
-.filters-row button[aria-pressed='true'] span {
-  color: #c3d8e1;
 }
 .cards {
   display: grid;
@@ -746,6 +552,7 @@ h2 {
 
 /* Contact */
 .contact {
+  scroll-margin-top: 14px;
   padding-bottom: clamp(48px, 6vw, 88px);
 }
 .contact-panel {
@@ -907,26 +714,6 @@ h2 {
 .related h2 {
   font-size: clamp(24px, 2.2vw, 32px);
 }
-.range-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 20px;
-}
-.range-links a {
-  display: flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 0 18px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  color: var(--navy);
-  font-weight: 500;
-}
-.range-links a:hover {
-  border-color: var(--teal);
-  color: var(--teal);
-}
 .table {
   width: 100%;
   margin-top: 32px;
@@ -972,7 +759,7 @@ h2 {
 }
 .footer-row {
   display: grid;
-  grid-template-columns: 1.3fr 1.1fr 0.8fr 1.4fr;
+  grid-template-columns: 1.4fr 0.9fr 1.3fr;
   gap: 36px 40px;
 }
 .footer img {
@@ -1022,14 +809,16 @@ h2 {
 }
 
 @media (max-width: 900px) {
-  .finder-head,
-  .lines,
+  .products-head,
   .product {
     grid-template-columns: minmax(0, 1fr);
   }
+  .items {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 
-  /* A small logo in the top corner, then the name. Who we are and both buttons
-     fit on the first screen of a small phone. */
+  /* A small logo in the top corner, then the name. All of who we are
+     and both buttons fit on the first screen of a small phone. */
   .landing {
     --size: clamp(92px, 16.5svh, 132px);
     --gap: clamp(12px, 2.3svh, 26px);
@@ -1055,80 +844,18 @@ h2 {
   .landing-lead {
     max-width: 34em;
     margin-top: var(--gap);
-    font-size: clamp(16.5px, 2.35svh, 20px);
-    line-height: 1.42;
+    font-size: clamp(16px, 2.45svh, 20px);
+    line-height: 1.4;
     text-wrap: pretty;
   }
-  .landing-links {
-    order: 1;
-    margin-top: calc(var(--gap) * 1.25);
-  }
   .landing-more {
-    order: 2;
-    width: min(100%, 660px);
-    margin-top: calc(var(--gap) * 1.4);
-    font-size: 16px;
-    line-height: 1.45;
+    max-width: 38em;
+    margin-top: calc(var(--gap) * 0.8);
+    font-size: clamp(15.5px, 2.3svh, 18px);
+    line-height: 1.42;
   }
-  .landing-more ul {
-    gap: 7px 14px;
-    margin-top: 12px;
-    padding-top: 12px;
-  }
-  .walk-pin {
-    --tall: clamp(160px, calc(100svh - 430px), 440px);
-    --floor: clamp(196px, 28svh, 240px);
-  }
-  /* The heading stands still at the top, each range has its name above its packs */
-  .walk-track {
-    position: relative;
-    padding-inline: 18px;
-  }
-  .walk-intro {
-    position: absolute;
-    top: calc(var(--head) + clamp(8px, 2.4svh, 26px));
-    left: 18px;
-    width: auto;
-    padding: 0;
-  }
-  .walk-intro h2 {
-    font-size: 34px;
-    white-space: nowrap;
-  }
-  .walk-intro p {
-    display: none;
-  }
-  .chapter {
-    display: block;
-    flex: none;
-  }
-  .chapter ul {
-    min-height: var(--tall);
-  }
-  .stand {
-    width: max(calc(var(--tall) * var(--h) * var(--r)), 236px);
-  }
-  .stand-text {
-    width: max(100%, 236px);
-  }
-  .stand-name {
-    font-size: 18px;
-  }
-  .chapter-head {
-    width: max-content;
-    margin-inline: 0 40px;
-    margin-bottom: clamp(0px, 1.6svh, 18px);
-    padding: 0;
-  }
-  .chapter-head h3 {
-    font-size: 21px;
-  }
-  .chapter-head p {
-    display: none;
-  }
-  .chapter-head a {
-    margin-top: 0;
-    font-size: 15px;
+  .landing-links {
+    margin-top: calc(var(--gap) * 1.2);
   }
   .header[data-top] {
     background: none;
@@ -1192,28 +919,34 @@ h2 {
     padding-inline: 14px;
     white-space: nowrap;
   }
-  .landing-more ul {
+
+  .picks {
+    gap: 7px;
+  }
+  .picks button {
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: 15px;
+  }
+  /* Two products to a row */
+  .items {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .walk-pin {
-    --tall: clamp(160px, calc(100svh - 430px), 340px);
-    --floor: clamp(196px, 28svh, 240px);
+  .item-word {
+    font-size: clamp(17px, 5.2vw, 30px);
   }
-  .walk-nav {
-    gap: 6px;
+  .item-name {
+    margin-top: 10px;
+    font-size: 16.5px;
   }
-  .walk-nav button {
-    overflow: hidden;
-    font-size: 0;
+  .item-salt {
+    margin-top: 4px;
+    font-size: 14.5px;
   }
-  .walk-nav button[data-now] {
-    overflow: visible;
-    font-size: 15px;
-    white-space: nowrap;
+  .item :is(.card-rx, .card-warning) {
+    font-size: 13.5px;
   }
-
-  /* On a phone the products are rows: picture left, words right */
+  /* On a product page the other products are rows: picture left, words right */
   .cards {
     gap: 0;
     margin-top: 6px;

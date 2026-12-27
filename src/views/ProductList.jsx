@@ -17,7 +17,6 @@ export default function ProductList() {
           <tr>
             <th scope="col">Product</th>
             <th scope="col">Composition</th>
-            <th scope="col">Class</th>
             <th scope="col">Form</th>
           </tr>
         </thead>
@@ -28,7 +27,6 @@ export default function ProductList() {
                 <a href={href(`/products/${p.slug}`)}>{cleanName(p)}</a>
               </th>
               <td>{p.composition || p.onPack}</td>
-              <td>{p.kind}</td>
               <td>{forms.find((f) => f.id === p.form)?.label ?? 'Ask us'}</td>
             </tr>
           ))}

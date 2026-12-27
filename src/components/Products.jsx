@@ -1,0 +1,220 @@
+import { useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { cleanName, findProducts, packSrcSet, packUrl, productList } from '../constants';
+import { gsap, ScrollTrigger, useMotion } from '../lib/gsap';
+import { href } from '../lib/href';
+
+// The clearest pack photos come first, in this order. All other products follow,
+// those with a photo between those without one.
+const first = [
+  'VEXEZONE',
+  'CLINRON',
+  'MEROVEX',
+  'VEXETAZ',
+  'NERVEXG',
+  'CALIVEXPLUS',
+  'VEXOTUS',
+  'VEXOFIT',
+  'TAZOVEX',
+  'VEXEPENEM',
+  'VEXQ',
+  'NERVEX',
+  'BUTACEF',
+  'NERVEX25',
+  'RABIVEXD',
+  'CALIVEX',
+];
+// Another picture of the pack, when the product's own one shows more than the box.
+const photos = { BUTACEF: 'BUTACEF1' };
+
+// Width divided by height of each photo, so that the pack keeps its place while the photo loads.
+const ratios = {
+  VEXEZONE: 1.299,
+  CLINRON: 1.859,
+  MEROVEX: 0.805,
+  VEXETAZ: 0.707,
+  NERVEXG: 1.818,
+  CALIVEXPLUS: 1.010,
+  VEXOTUS: 0.363,
+  VEXOFIT: 0.681,
+  TAZOVEX: 0.713,
+  VEXEPENEM: 0.958,
+  VEXQ: 1.002,
+  NERVEX: 0.903,
+  BUTACEF1: 0.723,
+  NERVEX25: 1.104,
+  RABIVEXD: 1.608,
+  CALIVEX: 1.558,
+  RABIVEX: 1.712,
+  VEXGOLD: 1.592,
+  VEXCOF: 0.802,
+  VEXOFITS: 0.341,
+  VEXOGUT: 1.000,
+  RIFAVAX: 1.237,
+  FAROVAX: 2.100,
+};
+
+// Keeps a strength such as 500 Mg on one line.
+const together = (text) =>
+  text.replace(/\s+/g, ' ').replace(/(\d) (?=(?:mg|mcg|ml|gm)\b)/gi, '$1\u00a0');
+
+const groups = [
+  { id: 'all', label: 'All' },
+  { id: 'injections', label: 'Injections', forms: ['injection'] },
+  { id: 'tablets', label: 'Tablets and capsules', forms: ['tablet', 'capsule'] },
+  { id: 'syrups', label: 'Syrups and drops', forms: ['liquid'] },
+  { id: 'powders', label: 'Powders and sachets', forms: ['powder'] },
+];
+
+const front = first.map((pack) => productList.find((p) => p.pack === pack)).filter(Boolean);
+const others = productList.filter((p) => !front.includes(p));
+const withPhoto = others.filter((p) => p.pack);
+const without = others.filter((p) => !p.pack);
+// On a phone, two to a row, the pictures change sides from one row to the next.
+const mixed = [];
+for (let i = 0; i < Math.max(withPhoto.length, without.length); i += 1) {
+  const pair = [withPhoto[i], without[i]];
+  mixed.push(...(i % 2 ? pair.reverse() : pair).filter(Boolean));
+}
+const ordered = [...front, ...mixed];
+
+function Picture({ product: p }) {
+  if (!p.pack) {
+    // No photo yet: the brand name alone, and no made-up pack.
+    return (
+      <span className="item-word" aria-hidden="true">
+        {cleanName(p).replace(/\s*-\s*/, '-').split(' ')[0]}
+      </span>
+    );
+  }
+  const photo = photos[p.pack] ?? p.pack;
+  const ratio = ratios[photo] ?? 1;
+  return (
+    <span
+      className="item-pack"
+      data-framed={p.framed}
+      style={{ width: `${Math.min(84, 78 * ratio).toFixed(1)}%`, aspectRatio: ratio }}
+    >
+      <img
+        src={packUrl(photo, true)}
+        srcSet={packSrcSet(photo)}
+        sizes="(min-width: 1000px) 230px, (min-width: 700px) 26vw, 40vw"
+        alt={`${cleanName(p)} pack`}
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
+    </span>
+  );
+}
+
+export default function Products() {
+  const [query, setQuery] = useState('');
+  const [group, setGroup] = useState('all');
+  const deferred = useDeferredValue(query);
+  const found = useMemo(() => {
+    const { forms } = groups.find((g) => g.id === group);
+    return new Set(findProducts(deferred).filter((p) => !forms || forms.includes(p.form)));
+  }, [deferred, group]);
+
+  // Each pack rises into its place while its row comes up the screen.
+  const ref = useMotion((section) => {
+    section.querySelectorAll('.item').forEach((item) => {
+      gsap.from(item.querySelector('.item-pack, .item-word'), {
+        yPercent: 30,
+        scale: 0.78,
+        opacity: 0.15,
+        ease: 'power1.out',
+        scrollTrigger: { trigger: item, start: 'top 100%', end: 'top 78%', scrub: 0.4 },
+      });
+    });
+  });
+
+  // A search changes the page height, so the sections below need new positions.
+  useEffect(() => {
+    ScrollTrigger.refresh();
+  }, [found]);
+
+  const text = deferred.trim();
+  const picked = text !== '' || group !== 'all';
+  const clear = () => {
+    setQuery('');
+    setGroup('all');
+  };
+
+  return (
+    <section
+      id="product"
+      className="products"
+      ref={ref}
+      aria-labelledby="products-title"
+      data-picked={picked || undefined}
+    >
+      <div className="wrap">
+        <div className="products-head">
+          <h2 id="products-title">Our products</h2>
+          <div className="search">
+            <label htmlFor="search" className="sr-only">
+              Search by name or salt
+            </label>
+            <input
+              id="search"
+              type="search"
+              autoComplete="off"
+              spellCheck="false"
+              placeholder="Search by name or salt"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </div>
+        </div>
+        <div className="picks" role="group" aria-label="Show">
+          {groups.map((g) => (
+            <button
+              type="button"
+              key={g.id}
+              aria-pressed={group === g.id}
+              onClick={() => setGroup(g.id)}
+            >
+              {g.label}
+            </button>
+          ))}
+        </div>
+        <p className="sr-only" role="status">
+          {picked && (found.size > 0 ? 'The page shows the products that match.' : 'No product matches.')}
+        </p>
+        <ul className="items">
+          {ordered.map((p) => (
+            <li key={p.id} className="item" hidden={!found.has(p)}>
+              <a href={href(`/products/${p.slug}`)}>
+                <span className="item-tile">
+                  <Picture product={p} />
+                </span>
+                <span className="item-name">{together(cleanName(p))}</span>
+                <span className="item-salt">
+                  {together(p.composition || p.onPack || p.kind)}
+                </span>
+                {p.rx && <span className="card-rx">Prescription medicine</span>}
+                {p.warning && <span className="card-warning">{p.warning}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+        {found.size === 0 && (
+          <div className="empty">
+            <p>
+              Nothing matches “{text}”
+              {group !== 'all' && ` in ${groups.find((g) => g.id === group).label.toLowerCase()}`}.
+            </p>
+            <button type="button" className="button" onClick={clear}>
+              Clear the search
+            </button>
+          </div>
+        )}
+        <p className="note">
+          Medicines marked as prescription are sold only on a doctor’s prescription. If a product
+          has no mark, go by its label or ask a pharmacist.
+        </p>
+      </div>
+    </section>
+  );
+}

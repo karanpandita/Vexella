@@ -2,12 +2,11 @@ import Card from '../components/Card';
 import CopyEmail from '../components/CopyEmail';
 import Crumbs from '../components/Crumbs';
 import Tile from '../components/Tile';
-import { cleanName, EMAIL, forms, inRange, productList, ranges } from '../constants';
+import { cleanName, EMAIL, forms, inRange, productList } from '../constants';
 
 export default function ProductView({ id }) {
   const p = productList.find((x) => x.id === id);
   const name = cleanName(p);
-  const range = ranges.find((r) => r.id === p.range);
   const form = forms.find((f) => f.id === p.form)?.one;
   const others = inRange(p.range).filter((x) => x !== p);
   // Starts after this product, so that every product gets linked from somewhere.
@@ -25,7 +24,7 @@ export default function ProductView({ id }) {
 
   return (
     <article className="wrap page">
-      <Crumbs steps={[[range.label, `/range/${range.id}`]]} here={name} />
+      <Crumbs steps={[['Product list', '/products']]} here={name} />
       <div className="product">
         <Tile product={p} sizes="(min-width: 900px) 560px, 92vw" eager />
         <div>
@@ -65,7 +64,7 @@ export default function ProductView({ id }) {
       </div>
 
       <section className="related" aria-labelledby="related">
-        <h2 id="related">More in {range.label.toLowerCase()}</h2>
+        <h2 id="related">More products</h2>
         <ul className="cards">
           {related.map((x) => (
             <Card key={x.id} product={x} />

@@ -5,8 +5,8 @@ import { href } from '../lib/href';
 
 const links = [
   { id: 'about', label: 'About us' },
-  { id: 'contact', label: 'Contact us' },
   { id: 'product', label: 'Products' },
+  { id: 'contact', label: 'Contact us' },
 ];
 
 export default function Header({ onHome }) {
