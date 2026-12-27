@@ -7,7 +7,7 @@ const list = (words) => words.join(', ').replace(/, ([^,]*)$/, ' and $1');
 
 // Small first letter inside a sentence, except for names such as DHA and L-carnitine.
 const small = (word) =>
-  /^[A-Z][a-z]/.test(word) && !word.startsWith('Saccharomyces')
+  /^[A-Z][a-z]/.test(word) && !/^(Saccharomyces|American|Ginkgo)/.test(word)
     ? word[0].toLowerCase() + word.slice(1)
     : word;
 
