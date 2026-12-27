@@ -264,9 +264,13 @@ export function drawLogo(ctx, size, { yaw = 0, pitch = 0 } = {}) {
     ctx.stroke();
     const end = cap.map(rotate);
     const n = unit(cross(minus(end[10], end[0]), minus(end[20], end[0])));
-    if (n[2] * side * -1 > 0.02) {
+    // the cut end comes up softly, so it never shows as a thin dark line
+    const open = Math.min(1, (n[2] * side * -1 - 0.03) / 0.14);
+    if (open > 0) {
+      ctx.globalAlpha = open;
       ctx.fillStyle = rgb(tint[6].map((v) => v * 0.8));
       ctx.fill();
+      ctx.globalAlpha = 1;
     }
   };
 
