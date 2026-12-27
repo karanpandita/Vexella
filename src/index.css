@@ -10,6 +10,20 @@
   font-weight: 400 700;
   font-display: swap;
 }
+@font-face {
+  font-family: 'Red Hat Display';
+  src: url('./assets/fonts/red-hat-display-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Red Hat Text';
+  src: url('./assets/fonts/red-hat-text-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+}
 
 @tailwind base;
 @tailwind components;
@@ -280,6 +294,15 @@ h2 {
   line-height: 1.55;
   text-wrap: pretty;
 }
+/* The words the company wants people to notice */
+.landing-copy em {
+  color: var(--navy);
+  font-style: italic;
+  font-weight: 600;
+}
+.landing-lead em {
+  font-weight: 700;
+}
 
 /* On load the name rises and the rest follows. This is CSS and not GSAP,
    so that it starts before the script arrives. */
@@ -399,6 +422,13 @@ h2 {
 .item-pack[data-framed] img {
   border-radius: 6px;
 }
+/* A drawn box stands a little higher, to leave room for the line under it */
+.item-pack[data-designed] {
+  inset: auto 0 19%;
+}
+.item-tile .tile-note {
+  inset: auto 0 5%;
+}
 .item-word {
   padding: 8px;
   color: var(--navy);
@@ -495,6 +525,9 @@ h2 {
 }
 .tile[data-framed] {
   padding: 9%;
+}
+.tile[data-designed] {
+  padding-bottom: 13%;
 }
 .tile svg {
   width: 62%;
@@ -716,6 +749,9 @@ h2 {
   gap: clamp(28px, 5vw, 80px);
   align-items: start;
 }
+.product-about {
+  margin-top: 16px;
+}
 .product .lead {
   margin-top: 10px;
 }
@@ -822,14 +858,15 @@ h2 {
   display: grid;
   grid-row: span 2;
   place-items: center;
-  width: clamp(84px, 9vw, 128px);
+  width: clamp(96px, 9.6vw, 140px);
   aspect-ratio: 1;
-  border-radius: 24%;
+  border-radius: 50%;
   background: #fff;
 }
 .footer-mark img {
-  width: 72%;
+  width: 88%;
   height: auto;
+  translate: 0 1.5%;
 }
 .footer-name {
   align-self: end;
@@ -1020,6 +1057,12 @@ h2 {
   }
   .card .tile-note {
     display: none;
+  }
+  .item-tile .tile-note {
+    font-size: 13px;
+  }
+  .footer-panel {
+    padding-inline: 20px;
   }
   .card-text {
     padding: 0;

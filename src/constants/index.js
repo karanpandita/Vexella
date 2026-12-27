@@ -15,6 +15,22 @@ export const packUrl = (pack, small = false) => (small && files[`${pack}-s`]) ||
 export const packSrcSet = (pack) =>
   files[`${pack}-s`] ? `${files[`${pack}-s`]} 480w, ${files[pack]} 1000w` : undefined;
 
+// Boxes drawn for products that have no pack photo yet. They are used only until a photo of the
+// real pack is added, and the page says "Actual pack may differ" beside them.
+const designs = Object.fromEntries(
+  Object.entries(
+    import.meta.glob('../assets/packs/designed/*.webp', {
+      eager: true,
+      query: '?url',
+      import: 'default',
+    }),
+  ).map(([path, url]) => [path.match(/([^/]+)\.\w+$/)[1], url]),
+);
+
+export const designUrl = (slug) => designs[`${slug}-s`];
+
+export const designSrcSet = (slug) => `${designs[`${slug}-s`]} 480w, ${designs[slug]} 1000w`;
+
 export const EMAIL = 'info@vexellapharmaceuticals.com';
 
 // The order here is the order on the page.
@@ -78,7 +94,7 @@ export const ranges = [
 // To add a product: copy a block, give it a new id, and set
 //   form:   'injection' | 'capsule' | 'tablet' | 'liquid' | 'powder', or null if not known
 //   pack:   the photo name in src/assets/packs without .webp. With null, a photo named after
-//           the slug is used if there is one
+//           the slug is used if there is one, and after that a drawn box in packs/designed
 //   slug:   the page address, as in /products/SLUG. Never change it once the site is live
 //   range:  one of the ids in ranges
 //   actives: the standard names of the ingredients, for the page title and for Google
@@ -88,6 +104,7 @@ export const ranges = [
 //   onPack: words printed on the pack, such as the route or the pack size
 //   warning: a warning the law requires with the product
 //   otherMaker: true when the pack carries another company's mark. The page then names no company
+//   about:  the company's own text about the product, shown on its page
 //   framed: true when the photo is a flat label or has its own background (not a cut-out)
 const products = [
   {
@@ -434,7 +451,7 @@ const products = [
     id: 19,
     slug: 'gabavex-nt-400-tablets',
     name: "GABAVEX-NT 400 Tablet",
-    composition: "Gabapenten 400 Mg + Nortripline 10 Mg",
+    composition: "Gabapentin 400 Mg + Nortriptyline 10 Mg",
     range: 'neurology-and-pain',
     actives: ['Gabapentin', 'Nortriptyline'],
     kind: 'Gabapentinoid with nortriptyline',
@@ -445,20 +462,20 @@ const products = [
   {
     id: 20,
     slug: 'aceclovex-sp',
-    name: "ACECLOVEX- SP",
-    composition: "Aceclofenic+ Paracetamol+ Serrotiopeptidase",
+    name: "ACECLOVEX-SP Tablet",
+    composition: "Aceclofenac + Paracetamol + Serratiopeptidase",
     range: 'neurology-and-pain',
     actives: ['Aceclofenac', 'Paracetamol', 'Serratiopeptidase'],
     kind: 'Anti-inflammatory with paracetamol and an enzyme',
     rx: true,
-    form: null,
+    form: 'tablet',
     pack: null,
   },
   {
     id: 21,
     slug: 'nervex-p-capsules',
     name: "NERVEX -P Cap",
-    composition: "Methyalcobalamin+ Pregabalamin",
+    composition: "Methylcobalamin + Pregabalin",
     range: 'neurology-and-pain',
     actives: ['Methylcobalamin', 'Pregabalin'],
     kind: 'Gabapentinoid with vitamin B12',
@@ -470,7 +487,7 @@ const products = [
     id: 22,
     slug: 'vex-kast-tablets',
     name: "VEX-KAST Tablet",
-    composition: "Fexofenedine + Montulokast",
+    composition: "Fexofenadine + Montelukast",
     range: 'respiratory-and-allergy',
     actives: ['Fexofenadine', 'Montelukast'],
     kind: 'Antihistamine with a leukotriene receptor antagonist',
@@ -493,25 +510,37 @@ const products = [
   {
     id: 24,
     slug: 'azivex-250',
-    name: "AZIVEX-250 Mg",
+    name: "AZIVEX-250 Tablet",
     composition: "Azithromycin 250 Mg",
     range: 'anti-infectives',
     actives: ['Azithromycin'],
     kind: 'Macrolide antibiotic',
     rx: true,
-    form: null,
+    form: 'tablet',
     pack: null,
   },
   {
     id: 25,
     slug: 'azivex-100',
-    name: "AZIVEX-100",
-    composition: "Azithromycin 100 Mg",
+    name: "AZIVEX-100 Suspension 100 ML",
+    composition: "Each 5 ML contains Azithromycin 100 Mg",
     range: 'anti-infectives',
     actives: ['Azithromycin'],
     kind: 'Macrolide antibiotic',
     rx: true,
-    form: null,
+    form: 'liquid',
+    pack: null,
+  },
+  {
+    id: 37,
+    slug: 'azivex-200-suspension',
+    name: "AZIVEX-200 Suspension 200 ML",
+    composition: "Each 5 ML contains Azithromycin 200 Mg",
+    range: 'anti-infectives',
+    actives: ['Azithromycin'],
+    kind: 'Macrolide antibiotic',
+    rx: true,
+    form: 'liquid',
     pack: null,
   },
   {
@@ -550,11 +579,27 @@ const products = [
     form: 'tablet',
     pack: null,
   },
+  {
+    id: 36,
+    slug: 'itravex-200-capsules',
+    name: "ITRAVEX 200 Capsule",
+    composition: "Itraconazole 200 Mg",
+    range: 'anti-infectives',
+    actives: ['Itraconazole'],
+    kind: 'Triazole antifungal',
+    about:
+      'Itraconazole 200 mg is a prescription triazole antifungal capsule used to treat fungal infections of the skin, nails, mouth, throat, and internal organs.',
+    rx: true,
+    form: 'capsule',
+    pack: null,
+  },
 ];
 
 // Lets people find a product by the usual spelling as well as the one on the list.
 export const productList = products.map((p) =>
-  p.pack || !files[p.slug] ? p : { ...p, pack: p.slug, framed: true },
+  p.pack || !files[p.slug]
+    ? { ...p, designed: !p.pack && Boolean(designs[p.slug]) }
+    : { ...p, pack: p.slug, framed: true },
 );
 
 const otherSpellings = {
@@ -569,15 +614,16 @@ const otherSpellings = {
   guaiphenesin: 'guaifenesin guaphenesine',
   boulardii: 'bourlardii saccharomyces',
   calcitrol: 'calcitriol',
-  gabapenten: 'gabapentin',
-  nortripline: 'nortriptyline',
-  aceclofenic: 'aceclofenac',
-  serrotiopeptidase: 'serratiopeptidase',
-  pregabalamin: 'pregabalin',
-  fexofenedine: 'fexofenadine',
-  montulokast: 'montelukast',
+  gabapentin: 'gabapenten',
+  nortriptyline: 'nortripline',
+  aceclofenac: 'aceclofenic',
+  serratiopeptidase: 'serrotiopeptidase',
+  pregabalin: 'pregabalamin',
+  fexofenadine: 'fexofenedine',
+  montelukast: 'montulokast',
   rifavax: 'rifaximin',
   syp: 'syrup',
+  suspension: 'syrup',
   expectorant: 'cough',
 };
 

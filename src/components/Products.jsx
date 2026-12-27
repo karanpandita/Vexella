@@ -1,5 +1,13 @@
 import { useDeferredValue, useEffect, useMemo, useState } from 'react';
-import { cleanName, findProducts, packSrcSet, packUrl, productList } from '../constants';
+import {
+  cleanName,
+  designSrcSet,
+  designUrl,
+  findProducts,
+  packSrcSet,
+  packUrl,
+  productList,
+} from '../constants';
 import { gsap, ScrollTrigger, useMotion } from '../lib/gsap';
 import { href } from '../lib/href';
 
@@ -24,6 +32,7 @@ const order = [
   'rabivex-d-capsules',
   'calivex-d3-tablets',
   'rabivex-ls-capsules',
+  'itravex-200-capsules',
   'cypovex-syrup',
   'gabavex-nt-400-tablets',
   'vex-gold-capsules',
@@ -38,6 +47,7 @@ const order = [
   'farovax-300-tablets',
   'azivex-250',
   'azivex-100',
+  'azivex-200-suspension',
   'protivex-powder',
   'esovex-d-capsules',
   'aceclovex-th-tablets',
@@ -71,6 +81,20 @@ const ratios = {
   VEXOGUT: 1.000,
   RIFAVAX: 1.237,
   FAROVAX: 2.100,
+  // Drawn boxes, by the product's address
+  'gabavex-nt-400-tablets': 1.551,
+  'aceclovex-sp': 1.551,
+  'nervex-p-capsules': 1.551,
+  'vex-kast-tablets': 1.551,
+  'azivex-500-tablets': 1.326,
+  'azivex-250': 1.326,
+  'esovex-d-capsules': 1.551,
+  'aceclovex-th-tablets': 1.551,
+  'itravex-200-capsules': 1.326,
+  'cypovex-syrup': 0.363,
+  'azivex-100': 0.363,
+  'azivex-200-suspension': 0.363,
+  'protivex-powder': 0.774,
 };
 
 // Keeps a strength such as 500 Mg on one line.
@@ -90,32 +114,36 @@ const place = (p) =>
 const ordered = [...productList].sort((a, b) => place(a) - place(b));
 
 function Picture({ product: p }) {
-  if (!p.pack) {
-    // No photo yet: the brand name alone, and no made-up pack.
+  if (!p.pack && !p.designed) {
+    // Neither a photo nor a drawn box: the brand name alone.
     return (
       <span className="item-word" aria-hidden="true">
         {cleanName(p).replace(/\s*-\s*/, '-').split(' ')[0]}
       </span>
     );
   }
-  const photo = photos[p.pack] ?? p.pack;
+  const photo = p.designed ? p.slug : (photos[p.pack] ?? p.pack);
   const ratio = ratios[photo] ?? 1;
   return (
-    <span
-      className="item-pack"
-      data-framed={p.framed}
-      style={{ width: `${Math.min(84, 78 * ratio).toFixed(1)}%`, aspectRatio: ratio }}
-    >
-      <img
-        src={packUrl(photo, true)}
-        srcSet={packSrcSet(photo)}
-        sizes="(min-width: 1000px) 230px, (min-width: 700px) 26vw, 40vw"
-        alt={`${cleanName(p)} pack`}
-        loading="lazy"
-        decoding="async"
-        draggable="false"
-      />
-    </span>
+    <>
+      <span
+        className="item-pack"
+        data-framed={p.framed}
+        data-designed={p.designed || undefined}
+        style={{ width: `${Math.min(84, (p.designed ? 72 : 78) * ratio).toFixed(1)}%`, aspectRatio: ratio }}
+      >
+        <img
+          src={p.designed ? designUrl(photo) : packUrl(photo, true)}
+          srcSet={p.designed ? designSrcSet(photo) : packSrcSet(photo)}
+          sizes="(min-width: 1000px) 230px, (min-width: 700px) 26vw, 40vw"
+          alt={p.designed ? `${cleanName(p)}, drawing of a pack` : `${cleanName(p)} pack`}
+          loading="lazy"
+          decoding="async"
+          draggable="false"
+        />
+      </span>
+      {p.designed && <span className="tile-note">Actual pack may differ</span>}
+    </>
   );
 }
 

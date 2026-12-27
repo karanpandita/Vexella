@@ -38,6 +38,7 @@ export default function ProductView({ id }) {
             ])}
           </h1>
           <p className="lead">{p.kind}</p>
+          {p.about && <p className="product-about">{p.about}</p>}
           {p.warning && <p className="warning">{p.warning}</p>}
           <dl className="facts">
             {facts.map(([label, value]) => (

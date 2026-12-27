@@ -1,10 +1,17 @@
 import { packSrcSet, packUrl } from '../constants';
 
-export default function Pack({ pack, sizes = '260px', alt = '', eager = false }) {
+export default function Pack({
+  pack,
+  src = packUrl(pack, true),
+  srcSet = packSrcSet(pack),
+  sizes = '260px',
+  alt = '',
+  eager = false,
+}) {
   return (
     <img
-      src={packUrl(pack, true)}
-      srcSet={packSrcSet(pack)}
+      src={src}
+      srcSet={srcSet}
       sizes={sizes}
       alt={alt}
       loading={eager ? 'eager' : 'lazy'}
