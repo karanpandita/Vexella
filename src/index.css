@@ -217,6 +217,7 @@ h2 {
 
 /* Landing: the company first */
 .landing {
+  --size: min(53vw, 94svh, 820px);
   position: relative;
   display: grid;
   align-items: center;
@@ -226,7 +227,6 @@ h2 {
   overflow: hidden;
 }
 .landing-art {
-  --size: min(53vw, 94svh, 820px);
   position: absolute;
   top: calc(50% + var(--head) / 2 - var(--size) / 2);
   right: max(-3vw, calc(50vw - 940px));
@@ -353,6 +353,13 @@ h2 {
 }
 
 /* The shelf: every clear pack once, passing from right to left */
+.walk {
+  /* A link here lands where the shelf fills the screen */
+  scroll-margin-top: calc(var(--head) * -1);
+}
+.walk[data-near] .stand-mirror {
+  background-image: var(--pack);
+}
 .walk-pin {
   --tall: clamp(200px, 55svh, 600px);
   --floor: clamp(178px, 24svh, 236px);
@@ -1044,13 +1051,13 @@ h2 {
 
   /* The ribbon stands above the name, and runs off the edge of the screen */
   .landing {
+    --size: min(74vw, 35svh);
     align-items: start;
-    padding-top: calc(var(--head) + min(58vw, 31svh));
+    padding-top: calc(var(--head) + var(--size) * 0.89);
   }
   .landing-art {
-    --size: min(94vw, 50svh);
     top: calc(var(--head) - var(--size) * 0.06);
-    right: -9vw;
+    right: -3vw;
   }
   .landing h1 {
     font-size: clamp(36px, 12.4vw, 76px);

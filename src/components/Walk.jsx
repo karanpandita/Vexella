@@ -85,13 +85,27 @@ export default function Walk() {
       bars.forEach((bar, i) => bar.toggleAttribute('data-now', i === now));
     };
 
+    // The shelf hides most packs, so the browser would load each one only as it slides in.
+    // This asks for all of them a little before the shelf is on the screen.
+    ScrollTrigger.create({
+      trigger: section,
+      start: 'top 190%',
+      once: true,
+      onEnter: () => {
+        section.querySelectorAll('.stand img').forEach((img) => {
+          img.loading = 'eager';
+        });
+        section.dataset.near = '';
+      },
+    });
+
     const walk = gsap.to(track, { x: () => -distance(), ease: 'none', onUpdate: show });
     const trigger = ScrollTrigger.create({
       animation: walk,
       trigger: pin,
       pin: true,
       start: 'top top',
-      end: () => `+=${distance() * 0.9}`,
+      end: () => `+=${distance() * 0.8}`,
       scrub: 0.6,
       invalidateOnRefresh: true,
       onRefresh: () => {
@@ -171,7 +185,7 @@ export default function Walk() {
                         <span
                           className="stand-mirror"
                           aria-hidden="true"
-                          style={{ backgroundImage: `url(${packUrl(photo, true)})` }}
+                          style={{ '--pack': `url(${packUrl(photo, true)})` }}
                         />
                       </span>
                       <span className="stand-text">
