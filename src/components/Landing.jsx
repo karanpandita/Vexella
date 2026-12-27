@@ -85,17 +85,17 @@ export default function Landing() {
             <span>Pharmaceuticals</span>
           </span>
         </h1>
-        {/* The company's own words. Only the name and "Orthopaedics" differ from the text it sent. */}
+        {/* The company's own words. It asked for the second paragraph to be tidied, facts unchanged. */}
         <p className="landing-lead">
-          Vexella Pharmaceuticals is an Indian Pharmaceuticals Company{' '}
-          <em>Started in April 2010</em> and wholesale supply that{' '}
-          <em>develops, sources, and distributes</em> therapies in India
+          Vexella Pharmaceuticals is an Indian Pharmaceuticals Company Started in{' '}
+          <em>April 2010</em> and wholesale supply that develops, sources, and distributes therapies
+          in India
         </p>
         <p className="landing-more">
-          Vexella Pharmaceuticals Has <em>Standard Quality Products</em> &amp; Has All Range Segments{' '}
-          <em>About 50 Products</em> Our Therapeutic areas Are Antibiotics, Cardiology Products,
-          Neurology Products, Orthopaedics, diabetes care, Gastro care, pain and bone health,
-          antitussive Products, and <span className="whitespace-nowrap">nutrition/wellness.</span>
+          Vexella Pharmaceuticals offers standard quality products across all range segments, with{' '}
+          <em className="whitespace-nowrap">about 50 products</em>. Our therapeutic areas are
+          antibiotics, cardiology, neurology, orthopaedics, diabetes care, gastro care, pain and bone
+          health, antitussives, and nutrition and wellness.
         </p>
         <p className="landing-links">
           <a className="button" href="#product">
