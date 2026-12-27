@@ -25,7 +25,7 @@ export default function App({ page }) {
       <main id="main">
         <View id={page.id} />
       </main>
-      <Footer />
+      <Footer onHome={page.view === 'home'} />
     </>
   );
 }

@@ -58,7 +58,8 @@ export default function ProductView({ id }) {
           </div>
           <p className="note">
             Write to {EMAIL} with the strength and the quantity you need. For questions about taking
-            this product, ask your doctor or pharmacist.
+            this product, ask your doctor or pharmacist, and tell them about any side effect. You
+            can also report a side effect to the Pharmacovigilance Programme of India.
           </p>
         </div>
       </div>

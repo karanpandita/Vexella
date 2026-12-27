@@ -4,12 +4,14 @@ import { gsap, useMotion } from '../lib/gsap';
 
 const places = [
   {
-    label: 'Mumbai office',
+    city: 'Mumbai',
+    label: 'Office',
     lines: ['A/401, Raj Anmol 2, L.M Road,', 'Borivali (W), Mumbai 400103'],
     map: 'https://maps.google.com/?q=Raj%20Anmol%202,%20L.M%20Road,%20Borivali%20West,%20Mumbai%20400103',
   },
   {
-    label: 'Administrative office, Jammu',
+    city: 'Jammu',
+    label: 'Administrative office',
     lines: ['Plot 84/7A, Talab Tillo, Bohri,', 'Jammu 180002'],
     map: 'https://maps.google.com/?q=Talab%20Tillo,%20Bohri,%20Jammu%20180002',
   },
@@ -69,15 +71,24 @@ export default function Contact() {
           <CopyEmail />
           <div className="places">
             {places.map((p) => (
-              <address key={p.label} className="place">
-                <h3>{p.label}</h3>
-                <p>
-                  {p.lines[0]}
-                  <br />
-                  {p.lines[1]}
-                </p>
+              <address key={p.city} className="place">
                 <a href={p.map} target="_blank" rel="noreferrer">
-                  Open in Maps
+                  <span>
+                    <span className="place-label">{p.label}</span>
+                    <span className="place-city">{p.city}</span>
+                    <span className="place-lines">
+                      {p.lines[0]}
+                      <br />
+                      {p.lines[1]}
+                    </span>
+                  </span>
+                  <span className="place-pin">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 21.2s6.8-6 6.8-11.2a6.8 6.8 0 0 0-13.6 0c0 5.2 6.8 11.2 6.8 11.2z" />
+                      <circle cx="12" cy="10" r="2.5" />
+                    </svg>
+                    <span className="sr-only">Open in Maps</span>
+                  </span>
                 </a>
               </address>
             ))}

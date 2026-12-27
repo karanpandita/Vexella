@@ -3,7 +3,8 @@ import { cleanName, findProducts, packSrcSet, packUrl, productList } from '../co
 import { gsap, ScrollTrigger, useMotion } from '../lib/gsap';
 import { href } from '../lib/href';
 
-// The order on the page. To move a product, move its line. One that is not listed goes to the end.
+// The order on the page. To move a product, move its line. Products without a photo always come
+// after all the others, so one moves up by itself when its photo is added.
 const order = [
   'vexezone-1-5-injection',
   'vexepenem-1gm-injection',
@@ -82,7 +83,8 @@ const groups = [
   { id: 'powders', label: 'Powders and sachets', forms: ['powder'] },
 ];
 
-const place = (p) => (order.includes(p.slug) ? order.indexOf(p.slug) : order.length);
+const place = (p) =>
+  (p.pack ? 0 : 1000) + (order.includes(p.slug) ? order.indexOf(p.slug) : order.length);
 const ordered = [...productList].sort((a, b) => place(a) - place(b));
 
 function Picture({ product: p }) {
