@@ -4,8 +4,8 @@ import { ScrollTrigger } from '../lib/gsap';
 import { href } from '../lib/href';
 
 const links = [
-  { id: 'product', label: 'Products' },
   { id: 'about', label: 'About us' },
+  { id: 'product', label: 'Products' },
   { id: 'contact', label: 'Contact' },
 ];
 

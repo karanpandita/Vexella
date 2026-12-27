@@ -47,6 +47,19 @@ export const forms = [
 ];
 
 // The product range, by medical area. Each one has a page at /range/ID.
+// The areas Vexella works in, as the company gives them. The site groups its products by `ranges`.
+export const areas = [
+  'Antibiotics',
+  'Cardiology',
+  'Neurology',
+  'Orthopaedics',
+  'Diabetes care',
+  'Gastro care',
+  'Pain and bone health',
+  'Antitussives',
+  'Nutrition and wellness',
+];
+
 export const ranges = [
   {
     id: 'anti-infectives',

@@ -24,8 +24,8 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Catalogue filter={filter} setFilter={filterBy} query={query} setQuery={setQuery} />
       <About />
+      <Catalogue filter={filter} setFilter={filterBy} query={query} setQuery={setQuery} />
       <Contact />
     </>
   );

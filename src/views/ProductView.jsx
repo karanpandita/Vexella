@@ -20,7 +20,7 @@ export default function ProductView({ id }) {
     ['Form', form],
     ['On the pack', p.onPack],
     ['Supply', p.rx && 'Sold only on a doctor’s prescription'],
-    ['Company', !p.otherMaker && 'Vexella Pharmaceuticals Pvt Ltd'],
+    ['Company', !p.otherMaker && 'Vexella Pharmaceuticals'],
   ].filter(([, value]) => value);
 
   return (

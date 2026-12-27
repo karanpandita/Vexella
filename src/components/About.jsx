@@ -1,10 +1,9 @@
 import logo from '../assets/logo-full.webp';
-import { productList, ranges } from '../constants';
+import { areas, productList } from '../constants';
 import { gsap, useMotion } from '../lib/gsap';
-import { href } from '../lib/href';
 
 const text =
-  'Vexella Pharmaceuticals supplies prescription medicines and nutrition products to doctors, chemists and distributors.';
+  'Vexella Pharmaceuticals is an Indian pharmaceutical company and wholesale supplier, started in April 2010. We develop, source and distribute therapies in India.';
 
 export default function About() {
   const ref = useMotion((section) => {
@@ -54,14 +53,15 @@ export default function About() {
               </span>
             ))}
           </p>
-          <h3>{productList.length} products in {ranges.length} medical areas</h3>
+          <h3>About 50 standard quality products across these therapeutic areas</h3>
           <ul className="about-list">
-            {ranges.map((r) => (
-              <li key={r.id}>
-                <a href={href(`/range/${r.id}`)}>{r.label}</a>
-              </li>
+            {areas.map((area) => (
+              <li key={area}>{area}</li>
             ))}
           </ul>
+          <p className="about-more">
+            <a href="#product">See the {productList.length} products on this site</a>
+          </p>
         </div>
       </div>
     </section>

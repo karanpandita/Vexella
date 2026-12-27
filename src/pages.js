@@ -15,7 +15,9 @@ const organization = {
   '@type': 'Organization',
   '@id': `${SITE}/#organization`,
   name: COMPANY,
-  legalName: 'Vexella Pharmaceuticals Pvt Ltd',
+  description:
+    'Indian pharmaceutical company and wholesale supplier. It develops, sources and distributes therapies in India.',
+  foundingDate: '2010-04',
   url: `${SITE}/`,
   logo: `${SITE}/logo-square.png`,
   email: EMAIL,
@@ -101,7 +103,7 @@ export const home = {
   path: '/',
   view: 'home',
   title: `${COMPANY} | Prescription medicines and nutrition products`,
-  description: `${COMPANY} supplies prescription medicines and nutrition products. Search ${productList.length} injections, capsules, tablets and syrups by name or ingredient, with their compositions.`,
+  description: `${COMPANY} is an Indian pharmaceutical company, started in April 2010. Search prescription medicines and nutrition products by name or ingredient.`,
   data: [
     organization,
     {
@@ -119,7 +121,7 @@ const table = {
   path: '/products',
   view: 'table',
   title: `Product list with compositions | ${COMPANY}`,
-  description: `The full ${COMPANY} product list: ${productList.length} brands with their composition, form and class of medicine, from A to Z.`,
+  description: `${productList.length} products from ${COMPANY} with their composition, form and class of medicine, from A to Z.`,
   data: [crumbs(['Product list', '/products'])],
 };
 

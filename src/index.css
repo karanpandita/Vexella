@@ -511,7 +511,7 @@ h2 {
 
 /* About */
 .about {
-  padding-block: clamp(40px, 5vw, 72px) clamp(64px, 8vw, 120px);
+  padding-block: clamp(40px, 5vw, 72px) clamp(24px, 3vw, 48px);
 }
 .about-grid {
   display: grid;
@@ -545,25 +545,30 @@ h2 {
   letter-spacing: 0;
 }
 .about-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(16px, 2vw, 32px);
   margin-top: 14px;
 }
-.about-list a {
-  display: flex;
+.about-list li {
+  padding-block: 11px;
+  border-top: 1px solid var(--line);
+  color: var(--navy);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.about-more {
+  margin-top: 20px;
+}
+.about-more a {
+  display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 18px;
-  border-radius: 22px;
-  background: var(--pale);
-  color: var(--navy);
-  font-size: 16px;
-  font-weight: 500;
-  transition: background-color 0.2s;
-}
-.about-list a:hover {
-  background: #dcebef;
+  color: var(--teal);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 /* Contact */

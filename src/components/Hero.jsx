@@ -41,7 +41,7 @@ export default function Hero() {
         </h1>
         <div className="hero-side">
           <a className="button" href="#product">
-            View all {productList.length} products
+            View our products
           </a>
         </div>
       </div>
