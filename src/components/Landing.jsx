@@ -73,7 +73,7 @@ export default function Landing() {
       { ...LAST, ease: 'none', immediateRender: false, overwrite: false, onUpdate: redraw, scrollTrigger },
     );
     gsap.to(q('.landing-art'), {
-      yPercent: 16,
+      yPercent: 4, // any lower and the section edge would cut the ribbon off
       ease: 'none',
       scrollTrigger: { trigger: section, start: 'top top', end: 'bottom top', scrub: 0.5 },
     });
