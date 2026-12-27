@@ -1,17 +1,11 @@
 import { useEffect, useRef } from 'react';
 import { areas } from '../constants';
 import { gsap, useMotion } from '../lib/gsap';
-import { drawRibbon } from '../lib/ribbon';
+import { drawLogo } from '../lib/logo3d';
 
-const facts = [
-  { value: 'April 2010', label: 'Started' },
-  { value: 'About 50', label: 'Standard quality products' },
-  { value: 'Nine', label: 'Therapeutic areas' },
-];
-
-// How the ribbon is turned at the top of the page, and once the landing has scrolled away.
-const FIRST = { yaw: 0.62, pitch: -0.22, turn: 4 };
-const LAST = { yaw: 0.16, pitch: 0.44, turn: 1.7 };
+// The logo faces the reader at the top of the page and turns away as the landing scrolls off.
+const FIRST = { yaw: 0, pitch: 0 };
+const LAST = { yaw: 0.62, pitch: -0.16 };
 
 export default function Landing() {
   const canvas = useRef(null);
@@ -25,7 +19,7 @@ export default function Landing() {
     let waiting = 0;
     const paint = () => {
       waiting = 0;
-      drawRibbon(ctx, el.width, pose.current);
+      drawLogo(ctx, el.width, pose.current);
     };
     draw.current = () => {
       waiting ||= requestAnimationFrame(paint);
@@ -51,11 +45,10 @@ export default function Landing() {
   const ref = useMotion((section) => {
     const q = gsap.utils.selector(section);
     const redraw = () => draw.current();
-    // On load the ribbon swings into place. On scroll it keeps turning while the words move off.
+    // On load the logo swings round to face the reader. On scroll it turns while the words move off.
     const swing = gsap.from(pose.current, {
-      yaw: FIRST.yaw + 0.42,
-      pitch: FIRST.pitch - 0.2,
-      turn: FIRST.turn + 0.7,
+      yaw: -0.5,
+      pitch: 0.12,
       duration: 1.7,
       ease: 'power3.out',
       onUpdate: redraw,
@@ -73,7 +66,7 @@ export default function Landing() {
       { ...LAST, ease: 'none', immediateRender: false, overwrite: false, onUpdate: redraw, scrollTrigger },
     );
     gsap.to(q('.landing-art'), {
-      yPercent: 4, // any lower and the section edge would cut the ribbon off
+      yPercent: 4, // any lower and the section edge would cut the logo off
       ease: 'none',
       scrollTrigger: { trigger: section, start: 'top top', end: 'bottom top', scrub: 0.5 },
     });
@@ -94,9 +87,20 @@ export default function Landing() {
           </span>
         </h1>
         <p className="landing-lead">
-          An Indian pharmaceutical company and wholesale supplier. We develop, source and distribute
-          therapies in India.
+          Vexella Pharmaceuticals is an Indian pharmaceuticals company, started in April 2010, and a
+          wholesale supply company that develops, sources, and distributes therapies in India.
         </p>
+        <div className="landing-more">
+          <p>
+            Vexella Pharmaceuticals has standard quality products and has all range segments, with
+            about 50 products. Our therapeutic areas are:
+          </p>
+          <ul>
+            {areas.map((area) => (
+              <li key={area}>{area}</li>
+            ))}
+          </ul>
+        </div>
         <p className="landing-links">
           <a className="button" href="#product">
             See our products
@@ -105,21 +109,6 @@ export default function Landing() {
             Contact us
           </a>
         </p>
-        <div className="landing-facts">
-          <dl>
-            {facts.map(({ value, label }) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
-          <ul aria-label="Our therapeutic areas">
-            {areas.map((area) => (
-              <li key={area}>{area}</li>
-            ))}
-          </ul>
-        </div>
       </div>
     </section>
   );
